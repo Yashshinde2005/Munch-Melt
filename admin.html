@@ -1,19 +1,122 @@
-<!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Munch & Melt | Admin</title><style>
-:root{--pink:#f7c6d0;--peach:#ffc6a8;--ink:#482b2b}*{box-sizing:border-box}body{margin:0;background:#fff9f3;color:var(--ink);font-family:system-ui;padding:20px}.wrap{max-width:1050px;margin:auto}.box{background:white;border:1px solid #f0d4d0;border-radius:18px;padding:20px;margin:16px 0;box-shadow:0 8px 24px #75444a12}h1,h2{font-family:Georgia,serif}.form{display:grid;grid-template-columns:repeat(2,1fr);gap:10px}input,select,button{font:inherit;padding:11px;border:1px solid #e7c9c4;border-radius:10px}button{background:#713d49;color:white;font-weight:700;cursor:pointer}.wide{width:100%}.row{display:flex;justify-content:space-between;align-items:center;gap:10px;border-bottom:1px solid #f3e4df;padding:12px 0}.row small{display:block;color:#876b68}.actions{display:flex;gap:6px;flex-wrap:wrap}.danger{background:#a33d4c}.muted{color:#876b68;font-size:13px}.tabs{display:flex;gap:8px;flex-wrap:wrap}.tabs button{background:#f4dfe1;color:#482b2b}.tabs button.active{background:#713d49;color:#fff}.order{border:1px solid #efd8d4;border-radius:13px;padding:14px;margin:12px 0}.orderhead{display:flex;justify-content:space-between;gap:10px;flex-wrap:wrap}.pill{display:inline-block;background:#fce9ed;padding:4px 9px;border-radius:99px;font-size:12px}.qrgrid{display:grid;grid-template-columns:repeat(auto-fit,minmax(170px,1fr));gap:12px}.qrCard{border:1px solid #efd8d4;border-radius:12px;padding:12px;text-align:center}.qrCanvas{display:flex;justify-content:center;margin:10px auto}.qrCard button{margin:3px}.hidden{display:none}@media(max-width:600px){.form{grid-template-columns:1fr}.row{align-items:flex-start;flex-direction:column}body{padding:10px}}
-</style><script src="https://cdnjs.cloudflare.com/ajax/libs/qrcodejs/1.0.0/qrcode.min.js" defer></script></head><body><main class="wrap"><h1>🍑 MUNCH & MELT — Admin</h1><p class="muted">Manage menu, incoming orders, WhatsApp and table QR codes.</p><section id="login" class="box"><h2>Admin Login</h2><form id="loginForm"><div class="form"><input id="username" placeholder="Username" autocomplete="username" required><input id="password" type="password" placeholder="Password" autocomplete="current-password" required></div><p><button class="wide">Login</button></p></form><p id="loginMsg" class="muted"></p></section><section id="panel" hidden>
-<div class="box"><div class="row"><h2>Admin Dashboard</h2><button id="logout">Logout</button></div><div class="tabs"><button class="active" data-tab="ordersTab">Orders</button><button data-tab="menuTab">Menu Items</button><button data-tab="qrTab">QR Codes</button><button data-tab="settingsTab">Settings</button></div></div>
-<div id="ordersTab" class="box"><div class="row"><div><h2>Incoming Orders</h2><small class="muted">Latest 200 orders · refresh to check new orders</small></div><button id="refreshOrders">Refresh</button></div><div id="ordersList">Loading…</div></div>
-<div id="menuTab" class="box hidden"><h2>Menu Items</h2><p class="muted">Menu changes are published immediately to the customer website.</p><form id="itemForm"><input type="hidden" id="itemId"><div class="form"><input id="name" placeholder="Item name" required><input id="category" placeholder="Category" required><input id="price" type="number" min="0" step="1" placeholder="Price (₹)" required><input id="size" placeholder="Serving / size (e.g. 1 Piece)"><select id="kind"><option>Veg</option><option>Non veg</option></select><input id="photo" type="url" placeholder="Photo URL (optional)"></div><p><button id="save">Add item</button> <button type="button" id="clear" style="background:#987477">Clear</button></p></form><p id="msg" class="muted"></p><div id="list"></div></div>
-<div id="qrTab" class="box hidden"><h2>Restaurant QR Codes</h2><p class="muted">Generate and download these codes after the site is deployed on its final URL.</p><div id="qrGrid" class="qrgrid"></div></div>
-<div id="settingsTab" class="box hidden"><h2>WhatsApp Notifications</h2><p>Enter the restaurant WhatsApp number with country code. Example format for India: 91XXXXXXXXXX. Do not add + or spaces.</p><form id="settingsForm"><input id="waNumber" inputmode="numeric" placeholder="91XXXXXXXXXX" required><p><button>Save WhatsApp Number</button></p></form><p id="settingsMsg" class="muted"></p><p class="muted">When a customer places an order, the order is saved in Admin first, then WhatsApp opens with the order details ready to send. The restaurant must tap Send. Automatic WhatsApp delivery needs WhatsApp Business Platform API credentials.</p></div>
-</section></main><script>
-const $=id=>document.getElementById(id);async function api(path,opts={}){let r=await fetch('/api/'+path,{...opts,headers:{'Content-Type':'application/json',...(opts.headers||{})}});let d={};try{d=await r.json()}catch(e){}if(!r.ok)throw Error(d.error||'Request failed');return d}function show(on){$('login').hidden=on;$('panel').hidden=!on}async function check(){try{await api('me');show(true);load();loadOrders();loadSettings();makeQrs()}catch(e){show(false)}}$('loginForm').onsubmit=async e=>{e.preventDefault();try{await api('login',{method:'POST',body:JSON.stringify({username:$('username').value,password:$('password').value})});$('password').value='';$('loginMsg').textContent='Login successful.';check()}catch(err){$('loginMsg').textContent=err.message}};$('logout').onclick=async()=>{await api('logout',{method:'POST'});show(false)};
-document.querySelectorAll('[data-tab]').forEach(b=>b.onclick=()=>{document.querySelectorAll('[data-tab]').forEach(x=>x.classList.toggle('active',x===b));['ordersTab','menuTab','qrTab','settingsTab'].forEach(id=>$(id).classList.toggle('hidden',id!==b.dataset.tab))});
-function clearForm(){['itemId','name','category','price','size','photo'].forEach(x=>$(x).value='');$('kind').value='Veg';$('save').textContent='Add item'}$('clear').onclick=clearForm;$('itemForm').onsubmit=async e=>{e.preventDefault();let id=$('itemId').value,body={name:$('name').value,category:$('category').value,price:Number($('price').value),size:$('size').value,kind:$('kind').value,photo:$('photo').value};try{await api('items'+(id?'/'+id:''),{method:id?'PUT':'POST',body:JSON.stringify(body)});$('msg').textContent='Saved. Public menu updated.';clearForm();load()}catch(err){$('msg').textContent=err.message}};
-async function load(){try{let d=await api('items');$('list').innerHTML=d.items.map(x=>`<div class="row"><div><b>${esc(x.name)}</b> — ₹${x.price}<small>${esc(x.category)} · ${esc(x.size||'')} · ${esc(x.kind||'')}</small></div><div class="actions"><button data-edit="${x.id}">Edit</button><button class="danger" data-del="${x.id}">Delete</button></div></div>`).join('')||'No menu items yet.';$('list').querySelectorAll('[data-edit]').forEach(b=>b.onclick=()=>edit(d.items.find(x=>x.id==b.dataset.edit)));$('list').querySelectorAll('[data-del]').forEach(b=>b.onclick=async()=>{if(confirm('Delete this menu item?')){await api('items/'+b.dataset.del,{method:'DELETE'});load()}})}catch(e){$('msg').textContent=e.message}}
-function edit(x){$('itemId').value=x.id;$('name').value=x.name;$('category').value=x.category;$('price').value=x.price;$('size').value=x.size||'';$('kind').value=x.kind||'Veg';$('photo').value=x.photo||'';$('save').textContent='Update item';scrollTo({top:0,behavior:'smooth'})}function esc(s){return String(s??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]))}
-const statusList=['Pending','Accepted','Preparing','Ready','Completed','Cancelled'];async function loadOrders(){try{const d=await api('orders');$('ordersList').innerHTML=d.orders.map(o=>`<article class="order"><div class="orderhead"><div><b>${esc(o.order_number)}</b> <span class="pill">${o.order_type==='dinein'?'Table '+o.table_no:'Parcel'}</span><div class="muted">${new Date(o.created_at.replace(' ','T')+'Z').toLocaleString()}</div></div><b>₹${o.total}</b></div><ul>${o.items.map(i=>`<li>${esc(i.item_name)} × ${i.quantity} — ₹${i.unit_price*i.quantity}</li>`).join('')}</ul>${o.note?`<p><b>Note:</b> ${esc(o.note)}</p>`:''}<div class="actions"><select data-status="${o.id}">${statusList.map(s=>`<option ${o.status===s?'selected':''}>${s}</option>`).join('')}</select><button data-save-status="${o.id}">Update Status</button></div><small class="muted">Current status: ${esc(o.status)}</small></article>`).join('')||'<p>No orders yet. New customer orders will appear here.</p>';$('ordersList').querySelectorAll('[data-save-status]').forEach(b=>b.onclick=async()=>{const id=b.dataset.saveStatus,status=$('ordersList').querySelector(`[data-status="${id}"]`).value;try{await api('orders/'+id,{method:'PATCH',body:JSON.stringify({status})});loadOrders()}catch(e){alert(e.message)}})}catch(e){$('ordersList').textContent=e.message}}$('refreshOrders').onclick=loadOrders;
-async function loadSettings(){try{const d=await api('settings');$('waNumber').value=d.whatsappNumber||''}catch(e){$('settingsMsg').textContent=e.message}}$('settingsForm').onsubmit=async e=>{e.preventDefault();try{const d=await api('settings',{method:'POST',body:JSON.stringify({whatsappNumber:$('waNumber').value})});$('settingsMsg').textContent='WhatsApp number saved: '+d.whatsappNumber}catch(err){$('settingsMsg').textContent=err.message}};
-function makeQrs(){const base=location.origin;const cards=[...Array(4)].map((_,i)=>({label:'TABLE '+(i+1),url:base+'/?type=dinein&table='+(i+1),file:'munch-melt-table-'+(i+1)+'.png'}));cards.push({label:'PARCEL ORDER',url:base+'/?type=parcel',file:'munch-melt-parcel.png'});$('qrGrid').innerHTML=cards.map((c,i)=>`<div class="qrCard"><b>${c.label}</b><div class="qrCanvas" id="qr${i}"></div><small>${c.url}</small><p><button data-download="${i}">Download QR</button></p></div>`).join('');const draw=()=>{cards.forEach((c,i)=>{const el=$('qr'+i);el.innerHTML='';if(window.QRCode)new QRCode(el,{text:c.url,width:170,height:170,correctLevel:QRCode.CorrectLevel.H});else el.textContent='QR library could not load.'});document.querySelectorAll('[data-download]').forEach(b=>b.onclick=()=>{const i=Number(b.dataset.download),canvas=$('qr'+i).querySelector('canvas'),img=$('qr'+i).querySelector('img'),src=canvas?canvas.toDataURL('image/png'):img?.src;if(!src){alert('QR code is not ready.');return}const a=document.createElement('a');a.href=src;a.download=cards[i].file;a.click()})};if(window.QRCode)draw();else window.addEventListener('load',draw,{once:true})}
-check();
-</script></body></html>
+
+async function loadOrders() {
+  try {
+    const d = await api('orders');
+
+    $('ordersList').innerHTML = d.orders.map(o => `
+      <article class="order">
+
+        <div class="orderhead">
+          <div>
+            <b>${esc(o.order_number)}</b>
+            <span class="pill">
+              ${o.order_type === 'dinein'
+                ? 'Table ' + o.table_no
+                : 'Parcel'}
+            </span>
+            <div class="muted">
+              ${new Date(
+                o.created_at.replace(' ', 'T') + 'Z'
+              ).toLocaleString()}
+            </div>
+          </div>
+
+          <b>₹${o.total}</b>
+        </div>
+
+        <ul>
+          ${o.items.map(i => `
+            <li>
+              ${esc(i.item_name)} × ${i.quantity}
+              — ₹${i.unit_price * i.quantity}
+            </li>
+          `).join('')}
+        </ul>
+
+        ${o.note ? `
+          <p><b>Note:</b> ${esc(o.note)}</p>
+        ` : ''}
+
+        <div class="actions">
+
+          <select data-status="${o.id}">
+            ${statusList.map(s => `
+              <option ${o.status === s ? 'selected' : ''}>
+                ${s}
+              </option>
+            `).join('')}
+          </select>
+
+          <button data-save-status="${o.id}">
+            Update Status
+          </button>
+
+          <button class="danger" data-delete-order="${o.id}">
+            Delete
+          </button>
+
+        </div>
+
+        <small class="muted">
+          Current status: ${esc(o.status)}
+        </small>
+
+      </article>
+    `).join('') || '<p>No orders yet. New customer orders will appear here.</p>';
+
+    // Update Status
+    $('ordersList')
+      .querySelectorAll('[data-save-status]')
+      .forEach(b => {
+        b.onclick = async () => {
+          const id = b.dataset.saveStatus;
+
+          const status = $('ordersList')
+            .querySelector(`[data-status="${id}"]`).value;
+
+          try {
+            await api('orders/' + id, {
+              method: 'PATCH',
+              body: JSON.stringify({ status })
+            });
+
+            loadOrders();
+          } catch (e) {
+            alert(e.message);
+          }
+        };
+      });
+
+    // Delete Order
+    $('ordersList')
+      .querySelectorAll('[data-delete-order]')
+      .forEach(b => {
+        b.onclick = async () => {
+          const id = b.dataset.deleteOrder;
+
+          if (!confirm(
+            'हा Order कायमचा Delete करायचा आहे का?'
+          )) {
+            return;
+          }
+
+          try {
+            await api('orders/' + id, {
+              method: 'DELETE'
+            });
+
+            alert('Order Delete झाला!');
+            loadOrders();
+
+          } catch (e) {
+            alert(e.message);
+          }
+        };
+      });
+
+  } catch (e) {
+    $('ordersList').textContent = e.message;
+  }
+}
+
+$('refreshOrders').onclick = loadOrders;
