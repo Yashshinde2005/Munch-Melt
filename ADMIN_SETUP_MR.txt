@@ -1,0 +1,29 @@
+MUNCH & MELT — ADMIN PANEL SETUP (Cloudflare Pages)
+
+महत्त्वाचे: आधीचा फक्त static ZIP drag-and-drop करून Admin Panel चालणार नाही. हा package Pages Functions + D1 database वापरतो. Git integration किंवा Wrangler वापरून deploy करा.
+
+1) Cloudflare Dashboard → Storage & databases → D1 → Create database. नाव: munch-melt-menu.
+2) D1 database मध्ये Console उघडून schema.sql मधील SQL run करा.
+3) Pages project → Settings → Functions → D1 database bindings मध्ये binding name DB आणि तुमचा database निवडा.
+4) Pages project → Settings → Variables and Secrets मध्ये हे तीन secrets जोडा:
+   ADMIN_USERNAME = munch&meltadmin
+   ADMIN_PASSWORD = स्वतः तयार केलेला मजबूत password (ChatGPT ला पाठवू नका)
+   SESSION_SECRET = किमान 32 random characters असलेला secret
+5) या folder मधील सर्व files GitHub repository मध्ये upload करा आणि Cloudflare Pages ला त्या repository शी connect करून deploy करा. किंवा Wrangler Pages deployment वापरा. Functions folder root मध्येच असणे आवश्यक आहे.
+6) Deploy झाल्यावर https://तुमचा-project.pages.dev/admin.html उघडा आणि login करा.
+
+Admin मधून item add/edit/delete, price, category, Veg/Non veg, size आणि photo URL बदलता येतो. Photo साठी publicly accessible image URL द्या. बदल customer menu वर लगेच दिसतील.
+
+टीप: पहिल्या deploy नंतर D1 database रिकामा असेल. Admin मधून menu items add करा. सध्याचा public page fallback menu दाखवतो; database मध्ये items add झाल्यावर database menu दाखवेल. Menu PDF/Logo files package मध्ये ठेवले आहेत.
+
+
+ORDER SYSTEM UPDATE (December 2026)
+- The updated schema.sql adds orders, order_items and app_settings tables without deleting menu_items. Run the FULL updated schema.sql in the existing D1 Console; CREATE TABLE IF NOT EXISTS keeps existing menu data.
+- Keep the existing D1 binding name DB and existing ADMIN_USERNAME, ADMIN_PASSWORD, SESSION_SECRET secrets. Do not replace or share these secrets.
+- Upload/commit all updated files including functions/api/orders.js, functions/api/orders/[id].js and functions/api/settings.js, then deploy the Pages project.
+- Open /admin.html, log in, open Settings and save the restaurant WhatsApp number including country code (India example format: 91XXXXXXXXXX).
+- Open QR Codes tab after deployment. Download the four table QR images and separate Parcel QR. Print each at the corresponding table.
+- Test with one low-value test order. It should appear in Admin Dashboard. WhatsApp opens with a prepared message; staff/customer must tap Send. Fully automatic WhatsApp messages require WhatsApp Business Platform API setup.
+- Table QR URLs use ?type=dinein&table=1..4; parcel QR uses ?type=parcel. The normal homepage allows choosing Dine-In table or Parcel.
+
+Checkout note: Customer name, mobile number and special instructions fields have been removed. Orders are saved directly to the Admin Dashboard; WhatsApp sending is not used.
