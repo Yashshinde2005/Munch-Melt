@@ -1,33 +1,692 @@
+
 <!doctype html>
-<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta name="theme-color" content="#f7c6d0"><title>Munch & Melt | Fresh Taste, Happy Moments!</title>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="theme-color" content="#f7c6d0">
+<title>Munch & Melt | Fresh Taste, Happy Moments!</title>
+
 <style>
-:root{--pink:#f7c6d0;--pink2:#ffe7ec;--peach:#ffc6a8;--cream:#fff9f3;--ink:#482b2b;--muted:#876b68;--gold:#c58a45}*{box-sizing:border-box}html{scroll-behavior:smooth}body{margin:0;background:var(--cream);color:var(--ink);font-family:system-ui,-apple-system,Segoe UI,sans-serif}header{position:sticky;top:0;z-index:5;background:#fff9f3ef;backdrop-filter:blur(12px);border-bottom:1px solid #f2d8d5}.nav{max-width:1050px;margin:auto;padding:10px 18px;display:flex;align-items:center;justify-content:space-between;gap:12px}.brand{display:flex;align-items:center;gap:10px;font-weight:900;letter-spacing:.4px}.brand img{width:45px;height:45px;object-fit:cover;border-radius:50%;border:2px solid var(--gold)}.nav a{color:var(--ink);text-decoration:none;font-weight:700;font-size:14px}.cartBtn{border:0;border-radius:999px;background:#713d49;color:white;padding:11px 16px;font-weight:800;cursor:pointer}.hero{max-width:1050px;margin:22px auto 0;padding:0 18px}.heroBox{min-height:300px;border-radius:28px;background:linear-gradient(125deg,#f7c6d0,#ffc6a8 65%,#ffe8d8);display:grid;grid-template-columns:1.1fr .9fr;align-items:center;padding:30px;overflow:hidden;box-shadow:0 15px 40px #9e59601c;animation:rise .8s ease both}.hero h1{font-family:Georgia,serif;font-size:clamp(38px,7vw,68px);line-height:.98;margin:8px 0;color:#572c32}.hero p{color:#69464a;max-width:430px}.tag{font-size:12px;letter-spacing:3px;font-weight:800;color:#87575d}.heroLogo{width:min(100%,260px);justify-self:center;border-radius:50%;filter:drop-shadow(0 15px 18px #713c3930);animation:float 4s ease-in-out infinite}.btn{display:inline-block;border:0;border-radius:999px;padding:12px 20px;background:#713d49;color:white;text-decoration:none;font-weight:800;margin-top:8px}section{max-width:1050px;margin:38px auto;padding:0 18px}.sectionHead{text-align:center;margin-bottom:20px}.sectionHead h2{font:bold 34px Georgia,serif;margin:0}.sectionHead p{color:var(--muted);margin:7px 0}.controls{display:flex;flex-wrap:wrap;justify-content:center;gap:8px;margin:18px 0}.chip{border:1px solid #efc5c5;background:white;color:var(--ink);border-radius:999px;padding:9px 15px;font-weight:700;cursor:pointer}.chip.active,.chip:hover{background:#713d49;color:white;border-color:#713d49}.grid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:13px}.card{background:white;border:1px solid #f1dcd6;border-radius:17px;padding:16px;box-shadow:0 5px 18px #744b4110;animation:rise .45s both}.cardTop{display:flex;justify-content:space-between;gap:8px;align-items:flex-start}.emoji{font-size:25px}.name{font-weight:800;line-height:1.25}.price{font-weight:900;color:#a04e56;white-space:nowrap}.meta{font-size:12px;color:var(--muted);margin-top:9px}.diet{display:inline-block;margin-top:10px;font-size:11px;padding:4px 8px;border-radius:20px;background:#fce9ed}.search{display:block;width:min(100%,420px);margin:0 auto;border:1px solid #e9c9c3;border-radius:999px;padding:13px 17px;font:inherit;outline-color:#b96c78;background:white}.addBtn{width:100%;border:0;border-radius:10px;background:#713d49;color:#fff;padding:10px;margin-top:12px;font-weight:800;cursor:pointer}.modebar{text-align:center;background:#fff;border:1px solid #f1dcd6;border-radius:15px;padding:13px;margin:16px auto;max-width:700px}.modebar strong{display:block}.modebar select,.modebar button{padding:9px;border:1px solid #e7c9c4;border-radius:9px;margin:5px}.cartPanel{position:fixed;inset:0;background:#24151788;z-index:20;display:none;justify-content:flex-end}.cartPanel.open{display:flex}.cartBox{width:min(100%,430px);height:100%;background:#fff9f3;padding:20px;overflow:auto;box-shadow:-10px 0 35px #0002}.cartHead{display:flex;justify-content:space-between;align-items:center}.cartLine{display:grid;grid-template-columns:1fr auto auto;gap:9px;align-items:center;padding:12px 0;border-bottom:1px solid #eedbd6}.qty{display:flex;align-items:center;gap:8px}.qty button,.closeBtn{border:0;border-radius:8px;padding:7px 10px;background:#f4d6d9;color:#482b2b;font-weight:900;cursor:pointer}.checkout input,.checkout textarea{width:100%;padding:11px;border:1px solid #e7c9c4;border-radius:9px;margin:6px 0;font:inherit}.checkout button{width:100%;padding:13px;border:0;border-radius:10px;background:#713d49;color:white;font-weight:900;margin-top:8px}.total{display:flex;justify-content:space-between;font-size:19px;font-weight:900;padding:15px 0}.notice{padding:12px;background:#fce9ed;border-radius:10px;margin:12px 0}.hidden{display:none}footer{text-align:center;background:#f8d5d8;padding:28px 15px;margin-top:45px;color:#68474b}footer strong{font:bold 25px Georgia,serif}@keyframes rise{from{opacity:0;transform:translateY(18px)}to{opacity:1;transform:translateY(0)}}@keyframes float{0%,100%{transform:translateY(0) rotate(-1deg)}50%{transform:translateY(-9px) rotate(1deg)}}@media(max-width:700px){.heroBox{grid-template-columns:1fr;text-align:center;padding:25px 18px}.heroLogo{width:145px;grid-row:1}.hero p{margin-left:auto;margin-right:auto}.grid{grid-template-columns:repeat(2,minmax(0,1fr))}.heroBox{min-height:0}.nav a{font-size:12px}}@media(max-width:390px){.grid{grid-template-columns:1fr}}@media(prefers-reduced-motion:reduce){*,*:before,*:after{animation:none!important;scroll-behavior:auto!important}}
-</style></head><body>
-<header><div class="nav"><div class="brand"><img src="logo.jpg" alt="Munch & Melt logo"><span>MUNCH & MELT</span></div><div><a href="#menu">MENU ↓</a> <button class="cartBtn" id="openCart">Cart (<span id="cartCount">0</span>)</button></div></div></header>
-<div class="hero"><div class="heroBox"><div><div class="tag">FRESH TASTE, HAPPY MOMENTS!</div><h1>A little bite<br>of happiness.</h1><p>Discover your favourites at MUNCH & MELT. Freshly made treats, delicious flavours and happy moments.</p><a class="btn" href="#menu">Explore Our Menu</a></div><img class="heroLogo" src="logo.jpg" alt="Munch & Melt round logo"></div></div>
-<div class="modebar" id="modeBar"><strong id="modeTitle">Choose your order type</strong><span id="modeDetail">Dine-in or Parcel</span><div id="modeChooser"><select id="tableChoice"><option value="1">Table 1</option><option value="2">Table 2</option><option value="3">Table 3</option><option value="4">Table 4</option></select><button id="chooseDine">Dine-In</button><button id="chooseParcel">Parcel</button></div></div>
-<section id="menu"><div class="sectionHead"><h2>Our Menu</h2><p>Made to make your day a little sweeter.</p></div><input class="search" id="search" placeholder="Search your favourite item…" aria-label="Search menu"><div class="controls" id="categories"></div><div class="grid" id="items"></div></section>
-<footer><strong>MUNCH & MELT</strong><div>Fresh Taste, Happy Moments! ♡</div></footer>
-<div class="cartPanel" id="cartPanel"><div class="cartBox"><div class="cartHead"><h2>Your Cart</h2><button class="closeBtn" id="closeCart">✕</button></div><div id="cartLines"></div><div class="total"><span>Total</span><span id="cartTotal">₹0</span></div><form class="checkout" id="checkoutForm"><button type="submit" id="placeOrder">Place Order</button><p class="muted" id="checkoutMsg" role="status"></p></form></div></div>
+:root {
+  --pink:#f7c6d0;
+  --peach:#ffc6a8;
+  --cream:#fff9f3;
+  --ink:#482b2b;
+  --muted:#876b68;
+  --gold:#c58a45;
+}
+* {box-sizing:border-box}
+body {
+  margin:0;
+  background:var(--cream);
+  color:var(--ink);
+  font-family:system-ui,-apple-system,Segoe UI,sans-serif;
+}
+header {
+  position:sticky;
+  top:0;
+  z-index:5;
+  background:#fff9f3ef;
+  border-bottom:1px solid #f2d8d5;
+}
+.nav {
+  max-width:1050px;
+  margin:auto;
+  padding:10px 18px;
+  display:flex;
+  align-items:center;
+  justify-content:space-between;
+  gap:12px;
+}
+.brand {
+  display:flex;
+  align-items:center;
+  gap:10px;
+  font-weight:900;
+}
+.brand img {
+  width:45px;
+  height:45px;
+  object-fit:cover;
+  border-radius:50%;
+  border:2px solid var(--gold);
+}
+.nav a {
+  color:var(--ink);
+  text-decoration:none;
+  font-weight:700;
+}
+.cartBtn,.btn,.addBtn {
+  border:0;
+  border-radius:10px;
+  background:#713d49;
+  color:white;
+  padding:11px 16px;
+  font-weight:800;
+  cursor:pointer;
+}
+.hero {
+  max-width:1050px;
+  margin:22px auto 0;
+  padding:0 18px;
+}
+.heroBox {
+  min-height:280px;
+  border-radius:28px;
+  background:linear-gradient(125deg,#f7c6d0,#ffc6a8 65%,#ffe8d8);
+  display:grid;
+  grid-template-columns:1.1fr .9fr;
+  align-items:center;
+  padding:30px;
+}
+.hero h1 {
+  font-family:Georgia,serif;
+  font-size:clamp(38px,7vw,68px);
+  line-height:.98;
+  margin:8px 0;
+}
+.heroLogo {
+  width:min(100%,240px);
+  justify-self:center;
+  border-radius:50%;
+}
+section {
+  max-width:1050px;
+  margin:38px auto;
+  padding:0 18px;
+}
+.sectionHead {
+  text-align:center;
+  margin-bottom:20px;
+}
+.sectionHead h2 {
+  font:bold 34px Georgia,serif;
+  margin:0;
+}
+.search {
+  display:block;
+  width:min(100%,420px);
+  margin:0 auto;
+  border:1px solid #e9c9c3;
+  border-radius:999px;
+  padding:13px 17px;
+  font:inherit;
+  background:white;
+}
+.controls {
+  display:flex;
+  flex-wrap:wrap;
+  justify-content:center;
+  gap:8px;
+  margin:18px 0;
+}
+.chip {
+  border:1px solid #efc5c5;
+  background:white;
+  color:var(--ink);
+  border-radius:999px;
+  padding:9px 15px;
+  font-weight:700;
+  cursor:pointer;
+}
+.chip.active {
+  background:#713d49;
+  color:white;
+}
+.grid {
+  display:grid;
+  grid-template-columns:repeat(3,minmax(0,1fr));
+  gap:13px;
+}
+.card {
+  background:white;
+  border:1px solid #f1dcd6;
+  border-radius:17px;
+  padding:16px;
+  box-shadow:0 5px 18px #744b4110;
+}
+.cardTop {
+  display:flex;
+  justify-content:space-between;
+  gap:8px;
+}
+.emoji {font-size:25px}
+.name {font-weight:800}
+.price {
+  font-weight:900;
+  color:#a04e56;
+}
+.meta {
+  font-size:12px;
+  color:var(--muted);
+  margin-top:9px;
+}
+.diet {
+  display:inline-block;
+  margin-top:10px;
+  font-size:11px;
+  padding:4px 8px;
+  border-radius:20px;
+  background:#fce9ed;
+}
+.addBtn {
+  width:100%;
+  margin-top:12px;
+}
+.modebar {
+  text-align:center;
+  background:white;
+  border:1px solid #f1dcd6;
+  border-radius:15px;
+  padding:13px;
+  margin:16px auto;
+  max-width:700px;
+}
+.modebar button,.modebar select {
+  padding:9px;
+  border:1px solid #e7c9c4;
+  border-radius:9px;
+  margin:5px;
+}
+.cartPanel {
+  position:fixed;
+  inset:0;
+  background:#24151788;
+  z-index:20;
+  display:none;
+  justify-content:flex-end;
+}
+.cartPanel.open {display:flex}
+.cartBox {
+  width:min(100%,430px);
+  height:100%;
+  background:#fff9f3;
+  padding:20px;
+  overflow:auto;
+}
+.cartHead {
+  display:flex;
+  justify-content:space-between;
+  align-items:center;
+}
+.closeBtn,.qty button {
+  border:0;
+  border-radius:8px;
+  padding:8px 11px;
+  background:#f4d6d9;
+  color:#482b2b;
+  font-weight:900;
+  cursor:pointer;
+}
+.cartLine {
+  display:grid;
+  grid-template-columns:1fr auto auto;
+  gap:9px;
+  align-items:center;
+  padding:12px 0;
+  border-bottom:1px solid #eedbd6;
+}
+.qty {
+  display:flex;
+  align-items:center;
+  gap:8px;
+}
+.total {
+  display:flex;
+  justify-content:space-between;
+  font-size:19px;
+  font-weight:900;
+  padding:15px 0;
+}
+.checkout button {
+  width:100%;
+  padding:13px;
+  border:0;
+  border-radius:10px;
+  background:#713d49;
+  color:white;
+  font-weight:900;
+  cursor:pointer;
+  margin-top:8px;
+}
+.checkout button:disabled {
+  opacity:.55;
+  cursor:not-allowed;
+}
+.notice {
+  padding:12px;
+  background:#fce9ed;
+  border-radius:10px;
+  margin:12px 0;
+}
+footer {
+  text-align:center;
+  background:#f8d5d8;
+  padding:28px 15px;
+  margin-top:45px;
+}
+@media(max-width:700px) {
+  .heroBox {
+    grid-template-columns:1fr;
+    text-align:center;
+  }
+  .heroLogo {
+    width:145px;
+    grid-row:1;
+  }
+  .grid {
+    grid-template-columns:repeat(2,minmax(0,1fr));
+  }
+}
+@media(max-width:390px) {
+  .grid {grid-template-columns:1fr}
+}
+</style>
+</head>
+
+<body>
+
+<header>
+  <div class="nav">
+    <div class="brand">
+      <img src="logo.jpg" alt="Munch & Melt logo">
+      <span>MUNCH & MELT</span>
+    </div>
+    <div>
+      <a href="#menu">MENU ↓</a>
+      <button class="cartBtn" id="openCart">
+        Cart (<span id="cartCount">0</span>)
+      </button>
+    </div>
+  </div>
+</header>
+
+<div class="hero">
+  <div class="heroBox">
+    <div>
+      <div>FRESH TASTE, HAPPY MOMENTS!</div>
+      <h1>A little bite<br>of happiness.</h1>
+      <p>Discover your favourites at MUNCH & MELT.</p>
+      <a class="btn" href="#menu">Explore Our Menu</a>
+    </div>
+    <img class="heroLogo" src="logo.jpg" alt="Munch & Melt">
+  </div>
+</div>
+
+<div class="modebar">
+  <strong id="modeTitle">Parcel Order selected</strong>
+  <div>
+    <select id="tableChoice">
+      <option value="1">Table 1</option>
+      <option value="2">Table 2</option>
+      <option value="3">Table 3</option>
+      <option value="4">Table 4</option>
+    </select>
+    <button id="chooseDine">Dine-In</button>
+    <button id="chooseParcel">Parcel</button>
+  </div>
+</div>
+
+<section id="menu">
+  <div class="sectionHead">
+    <h2>Our Menu</h2>
+    <p>Made to make your day a little sweeter.</p>
+  </div>
+  <input class="search" id="search"
+    placeholder="Search your favourite item…">
+  <div class="controls" id="categories"></div>
+  <div class="grid" id="items"></div>
+</section>
+
+<footer>
+  <strong>MUNCH & MELT</strong>
+  <div>Fresh Taste, Happy Moments! ♡</div>
+</footer>
+
+<div class="cartPanel" id="cartPanel">
+  <div class="cartBox">
+    <div class="cartHead">
+      <h2>Your Cart</h2>
+      <button class="closeBtn" id="closeCart">✕</button>
+    </div>
+
+    <div id="cartLines"></div>
+
+    <div class="total">
+      <span>Total</span>
+      <span id="cartTotal">₹0</span>
+    </div>
+
+    <form class="checkout" id="checkoutForm">
+      <button type="submit" id="placeOrder">Place Order</button>
+      <p id="checkoutMsg" role="status"></p>
+    </form>
+  </div>
+</div>
+
 <script>
-const menu=[
-["Chicken Shawarma","Regular Shawarma",112,"1 Roll","Non veg"],["Chicken Shawarma","Cheese Shawarma",140,"1 Roll","Non veg"],["Chicken Shawarma","Peri Peri Shawarma",126,"1 Roll","Non veg"],["Chicken Shawarma","BBQ Shawarma",140,"1 Roll","Non veg"],["Chicken Shawarma","Tandoori Shawarma",140,"1 Roll","Non veg"],["Chicken Shawarma","Butter Shawarma",140,"1 Roll","Non veg"],["Chicken Shawarma","Shezwan Shawarma",140,"1 Roll","Non veg"],["Chicken Shawarma","Afghani Shawarma",182,"1 Roll","Non veg"],["Chicken Shawarma","Open Shawarma",182,"1 Roll","Non veg"],["Chicken Shawarma","Loaded Chicken Shawarma",155,"1 Roll","Non veg"],["Chicken Shawarma","Munch and Melt Special",196,"1 Roll","Non veg"],["Chicken Shawarma","Chipotle Shawarma",140,"1 Roll","Non veg"],
-["Fries","Salted Fries",90,"200gm","Veg"],["Fries","Peri Peri Fries",120,"200gm","Veg"],["Fries","Chicken Peri Peri Fries",180,"200gm","Non veg"],
-["Pocket Waffle - White Base","Honey Waffle",112,"1 Piece","Veg"],["Pocket Waffle - White Base","Strawberry Waffle",140,"1 Piece","Veg"],["Pocket Waffle - White Base","Mango Waffle",140,"1 Piece","Veg"],["Pocket Waffle - White Base","Nutella Waffle",155,"1 Piece","Veg"],["Pocket Waffle - White Base","Biscoff Waffle",185,"1 Piece","Veg"],
-["Pocket Waffle - Chocolate Base","Hazelnut Waffle",170,"1 Piece","Veg"],["Pocket Waffle - Chocolate Base","KitKat Nutella Waffle",182,"1 Piece","Veg"],["Pocket Waffle - Chocolate Base","Oreo Nutella Waffle",182,"1 Piece","Veg"],["Pocket Waffle - Chocolate Base","Chocolate Overload Waffle",182,"1 Piece","Veg"],["Pocket Waffle - Chocolate Base","Chocolate Biscoff Waffle",195,"1 Piece","Veg"],
-["Mini Waffle","Dark Chocolate Waffle",70,"1 Piece","Veg"],["Mini Waffle","White Chocolate Waffle",70,"1 Piece","Veg"],["Mini Waffle","Milk Chocolate Waffle",85,"1 Piece","Veg"],["Mini Waffle","Dark & White Waffle",98,"1 Piece","Veg"],["Mini Waffle","Milk & Dark Waffle",98,"1 Piece","Veg"],["Mini Waffle","Milk & White Waffle",98,"1 Piece","Veg"],["Mini Waffle","Triple Chocolate Waffle",105,"1 Piece","Veg"],["Mini Waffle","Nutella Waffle",112,"1 Piece","Veg"],["Mini Waffle","Hazelnut Waffle",112,"1 Piece","Veg"],["Mini Waffle","KitKat Nutella Waffle",126,"1 Piece","Veg"],["Mini Waffle","Oreo Nutella Waffle",126,"1 Piece","Veg"],
-["Stick Waffle","Dark Chocolate Waffle",126,"1 Piece","Veg"],["Stick Waffle","White Chocolate Waffle",126,"1 Piece","Veg"],["Stick Waffle","Milk Chocolate Waffle",140,"1 Piece","Veg"],["Stick Waffle","Dark & White Waffle",155,"1 Piece","Veg"],["Stick Waffle","Milk & Dark Waffle",155,"1 Piece","Veg"],["Stick Waffle","Milk & White Waffle",155,"1 Piece","Veg"],["Stick Waffle","Triple Chocolate Waffle",168,"1 Piece","Veg"],["Stick Waffle","Nutella Waffle",185,"1 Piece","Veg"],["Stick Waffle","Hazelnut Waffle",185,"1 Piece","Veg"],["Stick Waffle","KitKat Nutella Waffle",185,"1 Piece","Veg"],
-["Biscuit Waffle","Dark Chocolate Waffle",56,"1 Piece","Veg"],["Biscuit Waffle","White Chocolate Waffle",56,"1 Piece","Veg"],["Biscuit Waffle","Milk Chocolate Waffle",65,"1 Piece","Veg"],["Biscuit Waffle","Dark & White Waffle",70,"1 Piece","Veg"],["Biscuit Waffle","Milk & Dark Waffle",70,"1 Piece","Veg"],["Biscuit Waffle","Milk & White Waffle",70,"1 Piece","Veg"],["Biscuit Waffle","Triple Chocolate Waffle",80,"1 Piece","Veg"],["Biscuit Waffle","Nutella Waffle",100,"1 Piece","Veg"],["Biscuit Waffle","Hazelnut Waffle",112,"1 Piece","Veg"],["Biscuit Waffle","KitKat Nutella Waffle",112,"1 Piece","Veg"],
-["Milk Shake","Black Current Milk Shake",155,"300ml","Veg"],["Milk Shake","Strawberry Milk Shake",98,"300ml","Veg"],["Milk Shake","Pineapple Milk Shake",98,"300ml","Veg"],["Milk Shake","Mango Milk Shake",98,"300ml","Veg"],["Milk Shake","Butter Scotch Milk Shake",110,"300ml","Veg"],["Milk Shake","MixFruit Milk Shake",110,"300ml","Veg"],["Milk Shake","Alphonso Mango Milk Shake",125,"300ml","Veg"],["Milk Shake","Chocolate Milk Shake",120,"300ml","Veg"]
-];
-const icons={"Chicken Shawarma":"🌯","Fries":"🍟","Pocket Waffle - White Base":"🧇","Pocket Waffle - Chocolate Base":"🍫","Mini Waffle":"🧇","Stick Waffle":"🍡","Biscuit Waffle":"🍪","Milk Shake":"🥤"};
-let active='All',menuItems=[],cart={},orderMode=null,tableNo=null,whatsappNumber='';const $=id=>document.getElementById(id),catBox=$('categories'),items=$('items'),search=$('search');
-function escapeHtml(s){return String(s??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]))}
-function setMode(mode,table){orderMode=mode;tableNo=mode==='dinein'?Number(table):null;$('modeTitle').textContent=mode==='dinein'?`Dine-In · Table ${tableNo}`:'Parcel Order';$('modeDetail').textContent=mode==='dinein'?'Your table number was detected from the QR code.':'Your order will be prepared for takeaway.';$('modeChooser').classList.add('hidden');}
-function initMode(){const p=new URLSearchParams(location.search),type=p.get('type'),t=Number(p.get('table'));if(type==='dinein'&&Number.isInteger(t)&&t>=1&&t<=4){setMode('dinein',t)}else if(type==='parcel'){setMode('parcel')}else{$('modeChooser').classList.remove('hidden');$('chooseDine').onclick=()=>setMode('dinein',$('tableChoice').value);$('chooseParcel').onclick=()=>setMode('parcel')}}
-async function loadMenu(){try{const r=await fetch('/api/items');if(r.ok){const d=await r.json();if(Array.isArray(d.items)&&d.items.length)menuItems=d.items.map(x=>({id:x.id,category:x.category,name:x.name,price:Number(x.price),size:x.size||'',kind:x.kind||'Veg',photo:x.photo||''}));}}catch(e){}if(!menuItems.length)menuItems=menu.map((x,i)=>({id:null,category:x[0],name:x[1],price:x[2],size:x[3],kind:x[4],photo:'',fallbackKey:i}));const cats=['All',...new Set(menuItems.map(x=>x.category))];catBox.innerHTML='';cats.forEach(c=>{const b=document.createElement('button');b.className='chip'+(c==='All'?' active':'');b.textContent=c;b.onclick=()=>{active=c;[...catBox.children].forEach(y=>y.classList.toggle('active',y===b));render()};catBox.append(b)});render()}
-function render(){const q=search.value.trim().toLowerCase(),rows=menuItems.filter(x=>(active==='All'||x.category===active)&&(!q||(x.category+' '+x.name).toLowerCase().includes(q)));items.innerHTML=rows.map(x=>`<article class="card">${x.photo?`<img src="${escapeHtml(x.photo)}" alt="${escapeHtml(x.name)}" style="width:100%;height:135px;object-fit:cover;border-radius:12px;margin-bottom:10px">`:''}<div class="cardTop"><span class="emoji">${icons[x.category]||'🍴'}</span><span class="price">₹${x.price}</span></div><div class="name">${escapeHtml(x.name)}</div><div class="meta">${escapeHtml(x.category)} · ${escapeHtml(x.size)}</div><span class="diet">${escapeHtml(x.kind)}</span><button class="addBtn" data-add="${x.id??'f'+x.fallbackKey}">＋ Add to Cart</button></article>`).join('')||'<p>No matching items found.</p>';items.querySelectorAll('[data-add]').forEach(b=>b.onclick=()=>{const key=b.dataset.add,x=menuItems.find(z=>String(z.id??'f'+z.fallbackKey)===key);if(x){cart[key]??={item:x,qty:0};cart[key].qty++;renderCart()}})}
-function renderCart(){const entries=Object.entries(cart).filter(([,v])=>v.qty>0);$('cartCount').textContent=entries.reduce((s,[,v])=>s+v.qty,0);$('cartLines').innerHTML=entries.map(([k,v])=>`<div class="cartLine"><div><b>${escapeHtml(v.item.name)}</b><small style="display:block;color:#876b68">₹${v.item.price} × ${v.qty}</small></div><div class="qty"><button data-dec="${k}">−</button><b>${v.qty}</b><button data-inc="${k}">+</button></div><b>₹${v.item.price*v.qty}</b></div>`).join('')||'<p>Your cart is empty.</p>';const total=entries.reduce((s,[,v])=>s+v.item.price*v.qty,0);$('cartTotal').textContent='₹'+total;document.querySelectorAll('[data-inc]').forEach(b=>b.onclick=()=>{cart[b.dataset.inc].qty++;renderCart()});document.querySelectorAll('[data-dec]').forEach(b=>b.onclick=()=>{cart[b.dataset.dec].qty--;if(cart[b.dataset.dec].qty<=0)delete cart[b.dataset.dec];renderCart()});$('placeOrder').disabled=!entries.length||!orderMode}
-$('openCart').onclick=()=>$('cartPanel').classList.add('open');$('closeCart').onclick=()=>$('cartPanel').classList.remove('open');$('cartPanel').addEventListener('click',e=>{if(e.target===$('cartPanel'))$('cartPanel').classList.remove('open')});search.addEventListener('input',render);initMode();renderCart();loadMenu();fetch('/api/settings').then(r=>r.ok?r.json():null).then(d=>{if(d)whatsappNumber=d.whatsappNumber||''}).catch(()=>{});
-$('checkoutForm').onsubmit=async e=>{e.preventDefault();const entries=Object.values(cart).filter(v=>v.qty>0);if(!entries.length||!orderMode)return;const btn=$('placeOrder');btn.disabled=true;btn.textContent='Placing order…';$('checkoutMsg').textContent='';const payload={orderType:orderMode,tableNo,items:entries.map(v=>({id:v.item.id,name:v.item.name,category:v.item.category,price:v.item.price,quantity:v.qty,size:v.item.size}))};try{const r=await fetch('/api/orders',{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify(payload)}),d=await r.json();if(!r.ok)throw Error(d.error||'Could not place order');cart={};renderCart();$('checkoutMsg').textContent=`Order ${d.orderNumber} placed successfully!`;btn.textContent='Order placed';setTimeout(()=>{$('cartPanel').classList.remove('open');btn.textContent='Place Order';btn.disabled=false},4500)}catch(err){$('checkoutMsg').textContent=err.message;btn.disabled=false;btn.textContent='Place Order'}};
-</script></body></html>
+const $ = id => document.getElementById(id);
+
+let menuItems = [];
+let cart = {};
+let active = 'All';
+let orderMode = 'parcel';
+let tableNo = null;
+let submitting = false;
+
+const catBox = $('categories');
+const itemsBox = $('items');
+const search = $('search');
+
+const icons = {
+  'Chicken Shawarma':'🌯',
+  'Veg Shawarma':'🌯',
+  'Fries':'🍟',
+  'Pocket Waffle - White Base':'🧇',
+  'Pocket Waffle - Chocolate Base':'🍫',
+  'Mini Waffle':'🧇',
+  'Stick Waffle':'🍡',
+  'Biscuit Waffle':'🍪',
+  'Milk Shake':'🥤'
+};
+
+function escapeHtml(value) {
+  return String(value ?? '').replace(/[&<>"']/g, c => ({
+    '&':'&amp;',
+    '<':'&lt;',
+    '>':'&gt;',
+    '"':'&quot;',
+    "'":'&#39;'
+  }[c]));
+}
+
+function setMode(mode, table) {
+  orderMode = mode;
+  tableNo = mode === 'dinein' ? Number(table) : null;
+
+  $('modeTitle').textContent =
+    mode === 'dinein'
+      ? `Dine-In · Table ${tableNo}`
+      : 'Parcel Order selected';
+}
+
+function initMode() {
+  const params = new URLSearchParams(location.search);
+  const type = params.get('type');
+  const table = Number(params.get('table'));
+
+  if (type === 'dinein' && Number.isInteger(table) && table >= 1 && table <= 4) {
+    setMode('dinein', table);
+  } else if (type === 'parcel') {
+    setMode('parcel');
+  } else {
+    setMode('parcel');
+  }
+
+  $('chooseDine').onclick = () =>
+    setMode('dinein', $('tableChoice').value);
+
+  $('chooseParcel').onclick = () =>
+    setMode('parcel');
+}
+
+async function loadMenu() {
+  itemsBox.innerHTML = '<p>Loading menu...</p>';
+
+  try {
+    const response = await fetch('/api/items');
+
+    if (!response.ok) {
+      throw new Error('Menu API error: ' + response.status);
+    }
+
+    const data = await response.json();
+
+    if (!Array.isArray(data.items)) {
+      throw new Error('Invalid menu response');
+    }
+
+    menuItems = data.items.map(item => ({
+      id: item.id,
+      name: item.name,
+      category: item.category,
+      price: Number(item.price),
+      size: item.size || '',
+      kind: item.kind || 'Veg',
+      photo: item.photo || ''
+    }));
+
+    renderCategories();
+    renderMenu();
+
+  } catch (error) {
+    itemsBox.innerHTML =
+      '<p>Menu load होत नाही. कृपया Admin किंवा API सेटिंग तपासा.</p>';
+    console.error(error);
+  }
+}
+
+function renderCategories() {
+  const categories = [
+    'All',
+    ...new Set(menuItems.map(item => item.category))
+  ];
+
+  catBox.innerHTML = '';
+
+  categories.forEach(category => {
+    const button = document.createElement('button');
+    button.className =
+      'chip' + (category === active ? ' active' : '');
+    button.textContent = category;
+
+    button.onclick = () => {
+      active = category;
+      renderCategories();
+      renderMenu();
+    };
+
+    catBox.appendChild(button);
+  });
+}
+
+function renderMenu() {
+  const query = search.value.trim().toLowerCase();
+
+  const rows = menuItems.filter(item =>
+    (active === 'All' || item.category === active) &&
+    (item.name + ' ' + item.category).toLowerCase().includes(query)
+  );
+
+  if (!rows.length) {
+    itemsBox.innerHTML = '<p>No menu items available.</p>';
+    return;
+  }
+
+  itemsBox.innerHTML = rows.map(item => `
+    <article class="card">
+      ${item.photo
+        ? `<img src="${escapeHtml(item.photo)}"
+             alt="${escapeHtml(item.name)}"
+             style="width:100%;height:135px;object-fit:cover;border-radius:12px;margin-bottom:10px">`
+        : ''}
+      <div class="cardTop">
+        <span class="emoji">${icons[item.category] || '🍴'}</span>
+        <span class="price">₹${item.price}</span>
+      </div>
+      <div class="name">${escapeHtml(item.name)}</div>
+      <div class="meta">
+        ${escapeHtml(item.category)} · ${escapeHtml(item.size)}
+      </div>
+      <span class="diet">${escapeHtml(item.kind)}</span>
+      <button class="addBtn" data-add="${item.id}">
+        ＋ Add to Cart
+      </button>
+    </article>
+  `).join('');
+
+  itemsBox.querySelectorAll('[data-add]').forEach(button => {
+    button.onclick = () => {
+      const id = Number(button.dataset.add);
+      const item = menuItems.find(x => Number(x.id) === id);
+
+      if (!item) return;
+
+      if (!cart[id]) {
+        cart[id] = {item, qty:0};
+      }
+
+      cart[id].qty++;
+      renderCart();
+
+      button.textContent = '✓ Added';
+      setTimeout(() => {
+        button.textContent = '＋ Add to Cart';
+      }, 700);
+    };
+  });
+}
+
+function renderCart() {
+  const entries = Object.entries(cart)
+    .filter(([, value]) => value.qty > 0);
+
+  $('cartCount').textContent =
+    entries.reduce((sum, [, value]) => sum + value.qty, 0);
+
+  $('cartLines').innerHTML = entries.map(([id, value]) => `
+    <div class="cartLine">
+      <div>
+        <b>${escapeHtml(value.item.name)}</b>
+        <small style="display:block;color:#876b68">
+          ₹${value.item.price} × ${value.qty}
+        </small>
+      </div>
+      <div class="qty">
+        <button type="button" data-dec="${id}">−</button>
+        <b>${value.qty}</b>
+        <button type="button" data-inc="${id}">+</button>
+      </div>
+      <b>₹${value.item.price * value.qty}</b>
+    </div>
+  `).join('') || '<p>Your cart is empty.</p>';
+
+  const total = entries.reduce(
+    (sum, [, value]) => sum + value.item.price * value.qty,
+    0
+  );
+
+  $('cartTotal').textContent = '₹' + total;
+
+  document.querySelectorAll('[data-inc]').forEach(button => {
+    button.onclick = () => {
+      cart[button.dataset.inc].qty++;
+      renderCart();
+    };
+  });
+
+  document.querySelectorAll('[data-dec]').forEach(button => {
+    button.onclick = () => {
+      const id = button.dataset.dec;
+      cart[id].qty--;
+
+      if (cart[id].qty <= 0) delete cart[id];
+
+      renderCart();
+    };
+  });
+
+  $('placeOrder').disabled = !entries.length || submitting;
+}
+
+$('openCart').onclick = () =>
+  $('cartPanel').classList.add('open');
+
+$('closeCart').onclick = () =>
+  $('cartPanel').classList.remove('open');
+
+$('cartPanel').addEventListener('click', event => {
+  if (event.target === $('cartPanel')) {
+    $('cartPanel').classList.remove('open');
+  }
+});
+
+search.addEventListener('input', renderMenu);
+
+$('checkoutForm').onsubmit = async event => {
+  event.preventDefault();
+
+  const entries = Object.values(cart).filter(value => value.qty > 0);
+
+  if (!entries.length || submitting) return;
+
+  submitting = true;
+
+  const button = $('placeOrder');
+  const message = $('checkoutMsg');
+
+  button.disabled = true;
+  button.textContent = 'Placing order...';
+  message.textContent = '';
+
+  const payload = {
+    orderType: orderMode,
+    tableNo: tableNo,
+    items: entries.map(value => ({
+      id: value.item.id,
+      name: value.item.name,
+      category: value.item.category,
+      price: value.item.price,
+      quantity: value.qty,
+      size: value.item.size
+    }))
+  };
+
+  try {
+    const response = await fetch('/api/orders', {
+      method:'POST',
+      headers:{
+        'Content-Type':'application/json'
+      },
+      body:JSON.stringify(payload)
+    });
+
+    const data = await response.json().catch(() => ({}));
+
+    if (!response.ok) {
+      throw new Error(data.error || 'Order could not be saved.');
+    }
+
+    cart = {};
+    renderCart();
+
+    message.textContent =
+      `Order ${data.orderNumber || ''} placed successfully!`;
+
+    button.textContent = 'Order placed';
+
+    setTimeout(() => {
+      $('cartPanel').classList.remove('open');
+      message.textContent = '';
+      button.textContent = 'Place Order';
+      submitting = false;
+      renderCart();
+    }, 3000);
+
+  } catch (error) {
+    message.textContent = error.message;
+    button.textContent = 'Place Order';
+    submitting = false;
+    renderCart();
+    console.error('Order error:', error);
+  }
+};
+
+initMode();
+renderCart();
+loadMenu();
+</script>
+
+</body>
+</html>
