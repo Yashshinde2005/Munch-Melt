@@ -3,836 +3,507 @@
 <html lang="en">
 <head>
 <meta charset="UTF-8">
-<meta name="viewport" content="width=device-width,initial-scale=1">
-<title>Munch & Melt | Admin Dashboard</title>
-
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>MUNCH & MELT - Admin Panel</title>
+<script src="https://cdnjs.cloudflare.com/ajax/libs/qrcodejs/1.0.0/qrcode.min.js"></script>
 <style>
-:root {
-  --pink:#f7c6d0;
-  --peach:#ffc6a8;
-  --ink:#482b2b;
-}
-* { box-sizing:border-box; }
-body {
-  margin:0;
-  background:#fff9f3;
-  color:var(--ink);
-  font-family:system-ui;
-  padding:20px;
-}
-.wrap { max-width:1050px; margin:auto; }
-.box {
-  background:white;
-  border:1px solid #f0d4d0;
-  border-radius:18px;
-  padding:20px;
-  margin:16px 0;
-  box-shadow:0 8px 24px #75444a12;
-}
-h1,h2 { font-family:Georgia,serif; }
-.form {
-  display:grid;
-  grid-template-columns:repeat(2,1fr);
-  gap:10px;
-}
-input,select,button {
-  font:inherit;
-  padding:11px;
-  border:1px solid #e7c9c4;
-  border-radius:10px;
-}
-button {
-  background:#713d49;
-  color:white;
-  font-weight:700;
-  cursor:pointer;
-}
-button:disabled { opacity:.5; cursor:not-allowed; }
-.wide { width:100%; }
-.row {
-  display:flex;
-  justify-content:space-between;
-  align-items:center;
-  gap:10px;
-  border-bottom:1px solid #f3e4df;
-  padding:12px 0;
-}
-.row small { display:block; color:#876b68; }
-.actions {
-  display:flex;
-  gap:6px;
-  flex-wrap:wrap;
-  align-items:center;
-}
-.danger { background:#a33d4c; }
-.muted { color:#876b68; font-size:13px; }
-.tabs { display:flex; gap:8px; flex-wrap:wrap; }
-.tabs button { background:#f4dfe1; color:#482b2b; }
-.tabs button.active { background:#713d49; color:#fff; }
-.order {
-  border:1px solid #efd8d4;
-  border-radius:13px;
-  padding:14px;
-  margin:12px 0;
-}
-.orderhead {
-  display:flex;
-  justify-content:space-between;
-  gap:10px;
-  flex-wrap:wrap;
-}
-.pill {
-  display:inline-block;
-  background:#fce9ed;
-  padding:4px 9px;
-  border-radius:99px;
-  font-size:12px;
-}
-.qrgrid {
-  display:grid;
-  grid-template-columns:repeat(auto-fit,minmax(170px,1fr));
-  gap:12px;
-}
-.qrCard {
-  border:1px solid #efd8d4;
-  border-radius:12px;
-  padding:12px;
-  text-align:center;
-}
-.qrCanvas {
-  display:flex;
-  justify-content:center;
-  margin:10px auto;
-}
-.qrCard button { margin:3px; }
-.hidden { display:none !important; }
-
-#newOrderBanner {
-  display:none;
-  background:#a33d4c;
-  color:white;
-  padding:15px;
-  border-radius:12px;
-  margin:12px 0;
-  font-weight:bold;
-}
-#newOrderBanner.show { display:block; }
-#notificationStatus {
-  font-size:12px;
-  color:#876b68;
-  margin-top:6px;
-}
-@media(max-width:600px) {
-  .form { grid-template-columns:1fr; }
-  .row { align-items:flex-start; flex-direction:column; }
-  body { padding:10px; }
-}
+*{box-sizing:border-box}
+body{margin:0;font-family:Arial,sans-serif;background:#f4f4f4;color:#222}
+header{background:#171717;color:white;padding:18px;display:flex;justify-content:space-between;align-items:center;gap:10px}
+h1{font-size:21px;margin:0}
+button{border:0;padding:11px 15px;border-radius:7px;background:#171717;color:white;cursor:pointer;font-weight:bold}
+button:hover{opacity:.85}
+input,select,textarea{width:100%;padding:12px;margin:6px 0 12px;border:1px solid #ccc;border-radius:7px;font-size:15px}
+.container{max-width:1100px;margin:20px auto;padding:15px}
+.card{background:white;padding:18px;border-radius:10px;margin-bottom:15px;box-shadow:0 2px 8px #00000010}
+.tabs{display:flex;gap:8px;flex-wrap:wrap;margin-bottom:15px}
+.tabs button.active{background:#e65b22}
+.hidden{display:none!important}
+.order{border:1px solid #ddd;padding:15px;border-radius:9px;margin:12px 0}
+.order h3{margin-top:0}
+.row{display:flex;gap:10px;flex-wrap:wrap}
+.row>*{flex:1}
+.danger{background:#c62828}
+.orange{background:#e65b22}
+.green{background:#16803c}
+.small{font-size:13px;color:#666}
+#loginBox{max-width:400px;margin:70px auto}
+#newOrderBanner{background:#fff0dc;border:2px solid #e65b22;padding:15px;border-radius:10px;margin-bottom:15px;display:none}
+.menu-item{padding:12px;border-bottom:1px solid #ddd}
+.qr-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(180px,1fr));gap:15px}
+.qr-card{text-align:center;border:1px solid #ddd;padding:15px;border-radius:8px}
+.qr-code{display:flex;justify-content:center;margin:12px}
+@media(max-width:600px){header{align-items:flex-start;flex-direction:column}.container{padding:10px}}
 </style>
-
-<script src="https://cdnjs.cloudflare.com/ajax/libs/qrcodejs/1.0.0/qrcode.min.js" defer></script>
 </head>
-
 <body>
-<main class="wrap">
 
-<h1>🍑 MUNCH & MELT — Admin</h1>
-<p class="muted">Manage menu, incoming orders, WhatsApp and table QR codes.</p>
+<header>
+<h1>🍔 MUNCH & MELT ADMIN</h1>
+<button id="logoutBtn" class="danger hidden">Logout</button>
+</header>
 
-<!-- LOGIN -->
-<section id="login" class="box">
-  <h2>Admin Login</h2>
-  <form id="loginForm">
-    <div class="form">
-      <input id="username" placeholder="Username" autocomplete="username" required>
-      <input id="password" type="password" placeholder="Password" autocomplete="current-password" required>
-    </div>
-    <p><button class="wide">Login</button></p>
-  </form>
-  <p id="loginMsg" class="muted"></p>
+<div id="loginBox" class="card">
+<h2>Admin Login</h2>
+<form id="loginForm">
+<label>Username</label>
+<input id="username" required autocomplete="username">
+<label>Password</label>
+<input id="password" type="password" required autocomplete="current-password">
+<button type="submit" class="orange" style="width:100%">Login</button>
+</form>
+<p id="loginError"></p>
+</div>
+
+<div id="adminPanel" class="container hidden">
+
+<div class="card">
+<div class="row">
+<div>
+<h3>🔔 New Order Alerts</h3>
+<p class="small">Enable sound and desktop notifications.</p>
+</div>
+<div>
+<button id="enableNotifications" class="orange">Enable Notifications & Sound</button>
+</div>
+</div>
+<p id="notificationStatus" class="small">Notifications not enabled.</p>
+</div>
+
+<div id="newOrderBanner">
+<h2>🔔 NEW ORDER RECEIVED!</h2>
+<p id="newOrderText"></p>
+</div>
+
+<div class="tabs">
+<button class="active" data-tab="orders">Orders</button>
+<button data-tab="menu">Menu Items</button>
+<button data-tab="qrs">QR Codes</button>
+<button data-tab="settings">Settings</button>
+</div>
+
+<section id="orders" class="tab">
+<div class="card">
+<div class="row">
+<h2>Incoming Orders</h2>
+<button onclick="loadOrders()">↻ Refresh</button>
+</div>
+<div id="ordersList">Loading orders...</div>
+</div>
 </section>
 
-<!-- ADMIN PANEL -->
-<section id="panel" hidden>
-
-  <div class="box">
-    <div class="row">
-      <h2>Admin Dashboard</h2>
-      <button id="logout">Logout</button>
-    </div>
-
-    <div class="tabs">
-      <button class="active" data-tab="ordersTab">Orders</button>
-      <button data-tab="menuTab">Menu Items</button>
-      <button data-tab="qrTab">QR Codes</button>
-      <button data-tab="settingsTab">Settings</button>
-    </div>
-  </div>
-
-  <!-- ORDERS -->
-  <div id="ordersTab" class="box">
-    <div class="row">
-      <div>
-        <h2>Incoming Orders</h2>
-        <small class="muted">Latest 200 orders · automatic refresh every 10 seconds</small>
-      </div>
-
-      <div class="actions">
-        <button id="enableNotifications">🔔 Enable Notifications</button>
-        <button id="refreshOrders">Refresh</button>
-      </div>
-    </div>
-
-    <p id="notificationStatus">Notifications not enabled.</p>
-    <div id="newOrderBanner"></div>
-    <div id="ordersList">Loading...</div>
-  </div>
-
-  <!-- MENU ITEMS -->
-  <div id="menuTab" class="box hidden">
-    <h2>Menu Items</h2>
-    <p class="muted">Menu changes are published immediately to the customer website.</p>
-
-    <form id="itemForm">
-      <input type="hidden" id="itemId">
-
-      <div class="form">
-        <input id="name" placeholder="Item name" required>
-        <input id="category" placeholder="Category" required>
-        <input id="price" type="number" min="0" step="1" placeholder="Price (₹)" required>
-        <input id="size" placeholder="Serving / size">
-        <select id="kind">
-          <option>Veg</option>
-          <option>Non veg</option>
-        </select>
-        <input id="photo" type="url" placeholder="Photo URL (optional)">
-      </div>
-
-      <p>
-        <button id="save">Add item</button>
-        <button type="button" id="clear" style="background:#987477">Clear</button>
-      </p>
-    </form>
-
-    <p id="msg" class="muted"></p>
-    <div id="list"></div>
-  </div>
-
-  <!-- QR CODES -->
-  <div id="qrTab" class="box hidden">
-    <h2>Restaurant QR Codes</h2>
-    <p class="muted">Generate and download these codes after the site is deployed on its final URL.</p>
-    <div id="qrGrid" class="qrgrid"></div>
-  </div>
-
-  <!-- SETTINGS -->
-  <div id="settingsTab" class="box hidden">
-    <h2>WhatsApp Notifications</h2>
-    <p>Enter the restaurant WhatsApp number with country code. Example: 91XXXXXXXXXX.</p>
-
-    <form id="settingsForm">
-      <input id="waNumber" inputmode="numeric" placeholder="91XXXXXXXXXX" required>
-      <p><button>Save WhatsApp Number</button></p>
-    </form>
-
-    <p id="settingsMsg" class="muted"></p>
-    <p class="muted">
-      When a customer places an order, the order is saved in Admin first,
-      then WhatsApp opens with the order details ready to send.
-    </p>
-  </div>
-
+<section id="menu" class="tab hidden">
+<div class="card">
+<h2>Menu Items</h2>
+<form id="itemForm">
+<input type="hidden" id="itemId">
+<label>Item Name</label>
+<input id="itemName" required>
+<label>Category</label>
+<input id="itemCategory" required>
+<div class="row">
+<div><label>Price</label><input id="itemPrice" type="number" min="0" required></div>
+<div><label>Size</label><input id="itemSize" placeholder="Regular"></div>
+</div>
+<div class="row">
+<div><label>Kind</label>
+<select id="itemKind"><option>Veg</option><option>Non-Veg</option></select></div>
+<div><label>Image URL</label><input id="itemPhoto" placeholder="https://..."></div>
+</div>
+<button class="orange" type="submit">Save Menu Item</button>
+<button type="button" onclick="resetItemForm()">Clear</button>
+</form>
+</div>
+<div class="card">
+<h3>Existing Menu Items</h3>
+<div id="menuList">Loading...</div>
+</div>
 </section>
-</main>
+
+<section id="qrs" class="tab hidden">
+<div class="card">
+<h2>Table QR Codes</h2>
+<p class="small">Scan to open the customer menu.</p>
+<div id="qrGrid" class="qr-grid"></div>
+</div>
+</section>
+
+<section id="settings" class="tab hidden">
+<div class="card">
+<h2>Restaurant Settings</h2>
+<label>WhatsApp Number</label>
+<input id="whatsappNumber" placeholder="91XXXXXXXXXX">
+<button class="orange" onclick="saveSettings()">Save Settings</button>
+<p id="settingsMessage"></p>
+</div>
+</section>
+</div>
 
 <script>
 const $ = id => document.getElementById(id);
 
-async function api(path,opts={}) {
-  const r = await fetch('/api/'+path,{
-    ...opts,
-    credentials:'same-origin',
+async function api(url, options={}) {
+  const response = await fetch(url, {
+    credentials:"same-origin",
+    ...options,
     headers:{
-      'Content-Type':'application/json',
-      ...(opts.headers||{})
+      "Content-Type":"application/json",
+      ...(options.headers || {})
     }
   });
 
-  let d={};
-  try { d=await r.json(); } catch(e) {}
+  let data={};
+  try { data=await response.json(); } catch {}
 
-  if(!r.ok) throw Error(d.error||'Request failed');
-  return d;
+  if(!response.ok) {
+    throw new Error(data.error || "Request failed");
+  }
+  return data;
 }
 
-function show(on) {
-  $('login').hidden=on;
-  $('panel').hidden=!on;
+let audioContext=null;
+let knownOrderIds=new Set();
+let ordersInitialized=false;
+let ordersLoading=false;
+
+async function enableOrderSound() {
+  const AudioContext=window.AudioContext || window.webkitAudioContext;
+  if(!AudioContext) {
+    alert("Audio is not supported in this browser.");
+    return;
+  }
+  if(!audioContext) audioContext=new AudioContext();
+  if(audioContext.state==="suspended") await audioContext.resume();
+  $("notificationStatus").textContent="Sound enabled. Allow browser notifications if asked.";
+  playOrderSound();
 }
-
-// LOGIN CHECK
-async function check() {
-  try {
-    await api('me');
-    show(true);
-    load();
-    loadOrders();
-    loadSettings();
-    makeQrs();
-  } catch(e) {
-    show(false);
-  }
-}
-
-$('loginForm').onsubmit=async e=>{
-  e.preventDefault();
-
-  try {
-    await api('login',{
-      method:'POST',
-      body:JSON.stringify({
-        username:$('username').value,
-        password:$('password').value
-      })
-    });
-
-    $('password').value='';
-    $('loginMsg').textContent='Login successful.';
-    await check();
-
-  } catch(err) {
-    $('loginMsg').textContent=err.message;
-  }
-};
-
-$('logout').onclick=async()=>{
-  try {
-    await api('logout',{method:'POST'});
-    show(false);
-  } catch(e) {
-    alert(e.message);
-  }
-};
-
-// TABS
-document.querySelectorAll('[data-tab]').forEach(b=>{
-  b.onclick=()=>{
-    document.querySelectorAll('[data-tab]').forEach(x=>{
-      x.classList.toggle('active',x===b);
-    });
-
-    ['ordersTab','menuTab','qrTab','settingsTab'].forEach(id=>{
-      $(id).classList.toggle('hidden',id!==b.dataset.tab);
-    });
-  };
-});
-
-// ESCAPE HTML
-function esc(s) {
-  return String(s??'').replace(/[&<>"']/g,c=>({
-    '&':'&amp;',
-    '<':'&lt;',
-    '>':'&gt;',
-    '"':'&quot;',
-    "'":'&#39;'
-  }[c]));
-}
-
-// =================================
-// NEW ORDER NOTIFICATION SYSTEM
-// =================================
-
-const knownOrderIds = new Set();
-let ordersInitialized = false;
-let soundEnabled = false;
-let audioContext = null;
-
-$('enableNotifications').onclick=async()=>{
-  try {
-    if(!('Notification' in window)) {
-      alert('या Browser मध्ये Notifications उपलब्ध नाहीत.');
-      return;
-    }
-
-    const permission=await Notification.requestPermission();
-
-    if(permission==='granted') {
-      const AudioCtx=window.AudioContext||window.webkitAudioContext;
-
-      if(AudioCtx) {
-        audioContext=new AudioCtx();
-        await audioContext.resume();
-        soundEnabled=true;
-      }
-
-      $('enableNotifications').textContent='🔔 Notifications Enabled';
-      $('notificationStatus').textContent='Notifications enabled. New order alerts are active.';
-      alert('Notifications सुरू झाले!');
-    } else {
-      $('notificationStatus').textContent='Browser Notifications permission denied.';
-      alert('Browser Settings मध्ये Notifications Allow करा.');
-    }
-
-  } catch(e) {
-    alert('Notifications सुरू करता आले नाहीत.');
-  }
-};
 
 function playOrderSound() {
-  if(!soundEnabled||!audioContext) return;
+  if(!audioContext) return;
+  if(audioContext.state==="suspended") audioContext.resume();
 
-  try {
-    const oscillator=audioContext.createOscillator();
+  const notes=[
+    [880,0],[660,.35],
+    [880,1.1],[660,1.45],
+    [880,2.2],[660,2.55]
+  ];
+
+  const now=audioContext.currentTime;
+  notes.forEach(([frequency,delay])=>{
+    const osc=audioContext.createOscillator();
     const gain=audioContext.createGain();
+    const start=now+delay;
 
-    oscillator.connect(gain);
+    osc.type="sine";
+    osc.frequency.value=frequency;
+    gain.gain.setValueAtTime(.001,start);
+    gain.gain.linearRampToValueAtTime(.8,start+.04);
+    gain.gain.exponentialRampToValueAtTime(.001,start+.7);
+
+    osc.connect(gain);
     gain.connect(audioContext.destination);
-
-    oscillator.type='sine';
-    oscillator.frequency.value=880;
-    gain.gain.value=0.2;
-
-    oscillator.start();
-
-    gain.gain.exponentialRampToValueAtTime(
-      0.001,
-      audioContext.currentTime+0.7
-    );
-
-    oscillator.stop(audioContext.currentTime+0.7);
-
-  } catch(e) {
-    console.log('Sound unavailable');
-  }
+    osc.start(start);
+    osc.stop(start+.7);
+  });
 }
+
+$("enableNotifications").addEventListener("click",async()=>{
+  await enableOrderSound();
+  if("Notification" in window) {
+    const permission=await Notification.requestPermission();
+    $("notificationStatus").textContent=
+      permission==="granted"?"Sound and desktop notifications enabled.":"Sound enabled; desktop notifications not allowed.";
+  }
+});
 
 function checkNewOrders(orders) {
   if(!ordersInitialized) {
-    orders.forEach(order=>{
-      knownOrderIds.add(String(order.id));
-    });
-
+    orders.forEach(o=>knownOrderIds.add(String(o.id)));
     ordersInitialized=true;
     return;
   }
 
-  const newOrders=orders.filter(order=>
-    !knownOrderIds.has(String(order.id))
-  );
+  const fresh=orders.filter(o=>!knownOrderIds.has(String(o.id)));
+  fresh.forEach(o=>knownOrderIds.add(String(o.id)));
 
-  orders.forEach(order=>{
-    knownOrderIds.add(String(order.id));
-  });
-
-  if(newOrders.length===0) return;
-
-  newOrders.forEach(order=>{
+  if(fresh.length) {
     playOrderSound();
+    const latest=fresh[0];
+    $("newOrderBanner").style.display="block";
+    $("newOrderText").textContent=
+      "Order #"+(latest.order_number || latest.id)+
+      " | "+(latest.order_type || "")+
+      (latest.table_no ? " | Table "+latest.table_no : " | Parcel")+
+      " | Total ₹"+latest.total;
 
-    const orderType=order.order_type==='dinein'
-      ? 'Table '+order.table_no
-      : 'Parcel';
-
-    $('newOrderBanner').textContent=
-      '🔔 NEW ORDER! '+order.order_number+
-      ' | ₹'+order.total+
-      ' | '+orderType;
-
-    $('newOrderBanner').classList.add('show');
-
-    if('Notification' in window &&
-       Notification.permission==='granted') {
-
-      try {
-        const n=new Notification('🍑 MUNCH & MELT - New Order!',{
-          body:order.order_number+
-            ' | ₹'+order.total+
-            ' | '+orderType,
-          tag:'order-'+order.id
+    if("Notification" in window && Notification.permission==="granted") {
+      fresh.forEach(o=>{
+        new Notification("MUNCH & MELT - New Order!",{
+          body:"Order #"+(o.order_number || o.id)+
+          " | "+(o.table_no ? "Table "+o.table_no : "Parcel")+
+          " | Total ₹"+o.total
         });
-
-        n.onclick=()=>{
-          window.focus();
-          n.close();
-        };
-      } catch(e) {
-        console.log('Notification unavailable');
-      }
+      });
     }
-  });
+  }
 }
 
-// =================================
-// MENU ITEMS
-// =================================
-
-function clearForm() {
-  ['itemId','name','category','price','size','photo'].forEach(x=>{
-    $(x).value='';
-  });
-
-  $('kind').value='Veg';
-  $('save').textContent='Add item';
+async function checkLogin() {
+  try {
+    await api("/api/me");
+    showAdmin();
+  } catch {
+    $("loginBox").classList.remove("hidden");
+    $("adminPanel").classList.add("hidden");
+  }
 }
 
-$('clear').onclick=clearForm;
+function showAdmin() {
+  $("loginBox").classList.add("hidden");
+  $("adminPanel").classList.remove("hidden");
+  $("logoutBtn").classList.remove("hidden");
+  loadOrders();
+  loadMenu();
+  loadSettings();
+  createQRs();
+}
 
-$('itemForm').onsubmit=async e=>{
+$("loginForm").addEventListener("submit",async e=>{
   e.preventDefault();
-
-  const id=$('itemId').value;
-
-  const body={
-    name:$('name').value,
-    category:$('category').value,
-    price:Number($('price').value),
-    size:$('size').value,
-    kind:$('kind').value,
-    photo:$('photo').value
-  };
-
+  $("loginError").textContent="";
   try {
-    await api('items'+(id?'/'+id:''),{
-      method:id?'PUT':'POST',
-      body:JSON.stringify(body)
+    await api("/api/login",{
+      method:"POST",
+      body:JSON.stringify({
+        username:$("username").value,
+        password:$("password").value
+      })
     });
-
-    $('msg').textContent='Saved. Public menu updated.';
-    clearForm();
-    load();
-
+    showAdmin();
   } catch(err) {
-    $('msg').textContent=err.message;
+    $("loginError").textContent=err.message;
   }
-};
+});
 
-async function load() {
-  try {
-    const d=await api('items');
+$("logoutBtn").addEventListener("click",async()=>{
+  try { await api("/api/logout",{method:"POST"}); } catch {}
+  location.reload();
+});
 
-    $('list').innerHTML=d.items.map(x=>`
-      <div class="row">
-        <div>
-          <b>${esc(x.name)}</b> — ₹${x.price}
-          <small>${esc(x.category)} · ${esc(x.size||'')} · ${esc(x.kind||'')}</small>
-        </div>
-
-        <div class="actions">
-          <button data-edit="${x.id}">Edit</button>
-          <button class="danger" data-del="${x.id}">Delete</button>
-        </div>
-      </div>
-    `).join('')||'No menu items yet.';
-
-    $('list').querySelectorAll('[data-edit]').forEach(b=>{
-      b.onclick=()=>{
-        edit(d.items.find(x=>x.id==b.dataset.edit));
-      };
-    });
-
-    $('list').querySelectorAll('[data-del]').forEach(b=>{
-      b.onclick=async()=>{
-        if(!confirm('Delete this menu item?')) return;
-
-        try {
-          await api('items/'+b.dataset.del,{method:'DELETE'});
-          load();
-        } catch(e) {
-          alert(e.message);
-        }
-      };
-    });
-
-  } catch(e) {
-    $('msg').textContent=e.message;
-  }
-}
-
-function edit(x) {
-  $('itemId').value=x.id;
-  $('name').value=x.name;
-  $('category').value=x.category;
-  $('price').value=x.price;
-  $('size').value=x.size||'';
-  $('kind').value=x.kind||'Veg';
-  $('photo').value=x.photo||'';
-  $('save').textContent='Update item';
-
-  scrollTo({top:0,behavior:'smooth'});
-}
-
-// =================================
-// ORDERS
-// =================================
-
-const statusList=[
-  'Pending',
-  'Accepted',
-  'Preparing',
-  'Ready',
-  'Completed',
-  'Cancelled'
-];
-
-let ordersLoading=false;
+document.querySelectorAll("[data-tab]").forEach(btn=>{
+  btn.addEventListener("click",()=>{
+    document.querySelectorAll(".tab").forEach(t=>t.classList.add("hidden"));
+    document.querySelectorAll("[data-tab]").forEach(b=>b.classList.remove("active"));
+    $(btn.dataset.tab).classList.remove("hidden");
+    btn.classList.add("active");
+  });
+});
 
 async function loadOrders() {
-  if(ordersLoading) return;
-
+  if(ordersLoading || $("adminPanel").classList.contains("hidden")) return;
   ordersLoading=true;
-
   try {
-    const d=await api('orders');
+    const d=await api("/api/orders");
+    const orders=d.orders || [];
+    checkNewOrders(orders);
 
-    if(!Array.isArray(d.orders)) {
-      throw Error('Invalid orders response.');
+    if(!orders.length) {
+      $("ordersList").innerHTML="<p>No orders yet.</p>";
+      return;
     }
 
-    checkNewOrders(d.orders);
-
-    $('ordersList').innerHTML=d.orders.map(o=>`
-      <article class="order">
-
-        <div class="orderhead">
-          <div>
-            <b>${esc(o.order_number)}</b>
-
-            <span class="pill">
-              ${o.order_type==='dinein'
-                ? 'Table '+o.table_no
-                : 'Parcel'}
-            </span>
-
-            <div class="muted">
-              ${new Date(
-                o.created_at.replace(' ','T')+'Z'
-              ).toLocaleString()}
-            </div>
-          </div>
-
-          <b>₹${o.total}</b>
-        </div>
-
-        <ul>
-          ${o.items.map(i=>`
-            <li>
-              ${esc(i.item_name)} × ${i.quantity}
-              — ₹${i.unit_price*i.quantity}
-            </li>
-          `).join('')}
-        </ul>
-
-        ${o.note?`
-          <p><b>Note:</b> ${esc(o.note)}</p>
-        `:''}
-
-        <div class="actions">
-
-          <select data-status="${o.id}">
-            ${statusList.map(s=>`
-              <option value="${s}" ${o.status===s?'selected':''}>
-                ${s}
-              </option>
-            `).join('')}
+    $("ordersList").innerHTML=orders.map(o=>`
+      <div class="order">
+        <h3>Order #${escapeHTML(o.order_number || o.id)}</h3>
+        <p><b>Type:</b> ${escapeHTML(o.order_type || "N/A")}</p>
+        <p><b>Table:</b> ${o.table_no ? escapeHTML(o.table_no) : "Parcel"}</p>
+        <p><b>Customer:</b> ${escapeHTML(o.customer_name || "Walk-in")}</p>
+        <p><b>Phone:</b> ${escapeHTML(o.customer_phone || "-")}</p>
+        <p><b>Items:</b> ${escapeHTML(formatItems(o.items))}</p>
+        <p><b>Note:</b> ${escapeHTML(o.note || "-")}</p>
+        <p><b>Total:</b> ₹${escapeHTML(o.total)}</p>
+        <p><b>Time:</b> ${escapeHTML(o.created_at || "")}</p>
+        <div class="row">
+          <select id="status-${o.id}">
+            ${["Pending","Accepted","Preparing","Ready","Completed","Cancelled"].map(s=>
+              `<option ${o.status===s?"selected":""}>${s}</option>`
+            ).join("")}
           </select>
-
-          <button data-save-status="${o.id}">
-            Update Status
-          </button>
-
-          <button class="danger" data-delete-order="${o.id}">
-            Delete
-          </button>
-
+          <button class="green" onclick="updateStatus(${Number(o.id)})">Update Status</button>
+          <button class="danger" onclick="deleteOrder(${Number(o.id)})">Delete</button>
         </div>
-
-        <small class="muted">
-          Current status: ${esc(o.status)}
-        </small>
-
-      </article>
-    `).join('')||'<p>No orders yet. New customer orders will appear here.</p>';
-
-    // UPDATE STATUS
-    $('ordersList')
-      .querySelectorAll('[data-save-status]')
-      .forEach(b=>{
-        b.onclick=async()=>{
-          const id=b.dataset.saveStatus;
-
-          const status=$('ordersList')
-            .querySelector(`[data-status="${id}"]`).value;
-
-          try {
-            await api('orders/'+id,{
-              method:'PATCH',
-              body:JSON.stringify({status})
-            });
-
-            await loadOrders();
-
-          } catch(e) {
-            alert(e.message);
-          }
-        };
-      });
-
-    // DELETE ORDER
-    $('ordersList')
-      .querySelectorAll('[data-delete-order]')
-      .forEach(b=>{
-        b.onclick=async()=>{
-          const id=b.dataset.deleteOrder;
-
-          if(!confirm('हा Order कायमचा Delete करायचा आहे का?')) {
-            return;
-          }
-
-          b.disabled=true;
-
-          try {
-            await api('orders/'+id,{
-              method:'DELETE'
-            });
-
-            await loadOrders();
-
-          } catch(e) {
-            b.disabled=false;
-            alert(e.message);
-          }
-        };
-      });
-
-  } catch(e) {
-    $('ordersList').textContent=e.message;
+      </div>
+    `).join("");
+  } catch(err) {
+    $("ordersList").textContent="Could not load orders: "+err.message;
   } finally {
     ordersLoading=false;
   }
 }
 
-$('refreshOrders').onclick=loadOrders;
+function formatItems(items) {
+  if(Array.isArray(items)) {
+    return items.map(i=>(i.name || i.item_name || "Item")+" x "+(i.quantity || i.qty || 1)).join(", ");
+  }
+  return items || "-";
+}
 
-// =================================
-// WHATSAPP SETTINGS
-// =================================
+async function updateStatus(id) {
+  const status=$("status-"+id).value;
+  try {
+    await api("/api/orders/"+id,{
+      method:"PATCH",
+      body:JSON.stringify({status})
+    });
+    alert("Order status updated!");
+    loadOrders();
+  } catch(err) {
+    alert(err.message);
+  }
+}
+
+async function deleteOrder(id) {
+  if(!confirm("Are you sure you want to delete this order?")) return;
+  try {
+    await api("/api/orders/"+id,{method:"DELETE"});
+    alert("Order deleted successfully.");
+    loadOrders();
+  } catch(err) {
+    alert(err.message);
+  }
+}
+
+async function loadMenu() {
+  try {
+    const d=await api("/api/items");
+    const items=d.items || [];
+    $("menuList").innerHTML=items.length ? items.map(i=>`
+      <div class="menu-item">
+        <b>${escapeHTML(i.name)}</b> - ₹${escapeHTML(i.price)}
+        <p class="small">${escapeHTML(i.category || "")} | ${escapeHTML(i.kind || "")}</p>
+        <button onclick="editItem(${Number(i.id)})">Edit</button>
+        <button class="danger" onclick="deleteItem(${Number(i.id)})">Delete</button>
+      </div>
+    `).join("") : "<p>No menu items yet.</p>";
+  } catch(err) {
+    $("menuList").textContent="Could not load menu: "+err.message;
+  }
+}
+
+$("itemForm").addEventListener("submit",async e=>{
+  e.preventDefault();
+  const id=$("itemId").value;
+  const item={
+    name:$("itemName").value,
+    category:$("itemCategory").value,
+    price:Number($("itemPrice").value),
+    size:$("itemSize").value,
+    kind:$("itemKind").value,
+    photo:$("itemPhoto").value
+  };
+
+  try {
+    await api(id?"/api/items/"+id:"/api/items",{
+      method:id?"PUT":"POST",
+      body:JSON.stringify(item)
+    });
+    alert("Menu item saved!");
+    resetItemForm();
+    loadMenu();
+  } catch(err) {
+    alert(err.message);
+  }
+});
+
+async function editItem(id) {
+  try {
+    const d=await api("/api/items");
+    const item=(d.items || []).find(i=>Number(i.id)===id);
+    if(!item) return;
+    $("itemId").value=item.id;
+    $("itemName").value=item.name || "";
+    $("itemCategory").value=item.category || "";
+    $("itemPrice").value=item.price || "";
+    $("itemSize").value=item.size || "";
+    $("itemKind").value=item.kind || "Veg";
+    $("itemPhoto").value=item.photo || "";
+    document.querySelector('[data-tab="menu"]').click();
+    window.scrollTo(0,0);
+  } catch(err) {
+    alert(err.message);
+  }
+}
+
+async function deleteItem(id) {
+  if(!confirm("Delete this menu item?")) return;
+  try {
+    await api("/api/items/"+id,{method:"DELETE"});
+    loadMenu();
+  } catch(err) {
+    alert(err.message);
+  }
+}
+
+function resetItemForm() {
+  $("itemForm").reset();
+  $("itemId").value="";
+}
 
 async function loadSettings() {
   try {
-    const d=await api('settings');
-    $('waNumber').value=d.whatsappNumber||'';
-  } catch(e) {
-    $('settingsMsg').textContent=e.message;
-  }
+    const d=await api("/api/settings");
+    $("whatsappNumber").value=d.whatsapp_number || "";
+  } catch {}
 }
 
-$('settingsForm').onsubmit=async e=>{
-  e.preventDefault();
-
+async function saveSettings() {
   try {
-    const d=await api('settings',{
-      method:'POST',
+    await api("/api/settings",{
+      method:"POST",
       body:JSON.stringify({
-        whatsappNumber:$('waNumber').value
+        whatsapp_number:$("whatsappNumber").value
       })
     });
-
-    $('settingsMsg').textContent=
-      'WhatsApp number saved: '+d.whatsappNumber;
-
+    $("settingsMessage").textContent="Settings saved!";
   } catch(err) {
-    $('settingsMsg').textContent=err.message;
-  }
-};
-
-// =================================
-// QR CODES
-// =================================
-
-function makeQrs() {
-  const base=location.origin;
-
-  const cards=[...Array(4)].map((_,i)=>({
-    label:'TABLE '+(i+1),
-    url:base+'/?type=dinein&table='+(i+1),
-    file:'munch-melt-table-'+(i+1)+'.png'
-  }));
-
-  cards.push({
-    label:'PARCEL ORDER',
-    url:base+'/?type=parcel',
-    file:'munch-melt-parcel.png'
-  });
-
-  $('qrGrid').innerHTML=cards.map((c,i)=>`
-    <div class="qrCard">
-      <b>${c.label}</b>
-      <div class="qrCanvas" id="qr${i}"></div>
-      <small>${c.url}</small>
-      <p><button data-download="${i}">Download QR</button></p>
-    </div>
-  `).join('');
-
-  const draw=()=>{
-    cards.forEach((c,i)=>{
-      const el=$('qr'+i);
-      el.innerHTML='';
-
-      if(window.QRCode) {
-        new QRCode(el,{
-          text:c.url,
-          width:170,
-          height:170,
-          correctLevel:QRCode.CorrectLevel.H
-        });
-      } else {
-        el.textContent='QR library could not load.';
-      }
-    });
-
-    document.querySelectorAll('[data-download]').forEach(b=>{
-      b.onclick=()=>{
-        const i=Number(b.dataset.download);
-
-        const canvas=$('qr'+i).querySelector('canvas');
-        const img=$('qr'+i).querySelector('img');
-
-        const src=canvas
-          ?canvas.toDataURL('image/png')
-          :img?.src;
-
-        if(!src) {
-          alert('QR code is not ready.');
-          return;
-        }
-
-        const a=document.createElement('a');
-        a.href=src;
-        a.download=cards[i].file;
-        a.click();
-      };
-    });
-  };
-
-  if(window.QRCode) {
-    draw();
-  } else {
-    window.addEventListener('load',draw,{once:true});
+    $("settingsMessage").textContent=err.message;
   }
 }
 
-// =================================
-// AUTOMATIC ORDER REFRESH
-// =================================
+function createQRs() {
+  const grid=$("qrGrid");
+  if(grid.dataset.created) return;
+  grid.dataset.created="1";
+
+  const base=location.origin+"/";
+  ["Table 1","Table 2","Table 3","Table 4","Parcel"].forEach((name,index)=>{
+    const value=index===4 ? base+"?type=parcel" : base+"?table="+(index+1);
+    const card=document.createElement("div");
+    card.className="qr-card";
+    const heading=document.createElement("h3");
+    heading.textContent=name;
+    const qr=document.createElement("div");
+    qr.className="qr-code";
+    card.append(heading,qr);
+    grid.appendChild(card);
+    new QRCode(qr,{text:value,width:150,height:150});
+  });
+}
+
+function escapeHTML(value) {
+  return String(value ?? "").replace(/[&<>"']/g,c=>({
+    "&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"
+  })[c]);
+}
 
 setInterval(()=>{
-  if(!$('panel').hidden && !document.hidden) {
+  if(!$("adminPanel").classList.contains("hidden") &&
+     !document.hidden) {
     loadOrders();
   }
 },10000);
 
-// INITIALIZE
-check();
-
+checkLogin();
 </script>
 </body>
 </html>
