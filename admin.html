@@ -1,27 +1,27 @@
 
-<!doctype html>
+<!DOCTYPE html>
 <html lang="en">
 <head>
-<meta charset="utf-8">
+<meta charset="UTF-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
-<title>Munch & Melt | Admin</title>
+<title>Munch & Melt | Admin Dashboard</title>
 
 <style>
-:root{
+:root {
   --pink:#f7c6d0;
   --peach:#ffc6a8;
   --ink:#482b2b;
 }
-*{box-sizing:border-box}
-body{
+* { box-sizing:border-box; }
+body {
   margin:0;
   background:#fff9f3;
   color:var(--ink);
   font-family:system-ui;
   padding:20px;
 }
-.wrap{max-width:1050px;margin:auto}
-.box{
+.wrap { max-width:1050px; margin:auto; }
+.box {
   background:white;
   border:1px solid #f0d4d0;
   border-radius:18px;
@@ -29,27 +29,27 @@ body{
   margin:16px 0;
   box-shadow:0 8px 24px #75444a12;
 }
-h1,h2{font-family:Georgia,serif}
-.form{
+h1,h2 { font-family:Georgia,serif; }
+.form {
   display:grid;
   grid-template-columns:repeat(2,1fr);
   gap:10px;
 }
-input,select,button{
+input,select,button {
   font:inherit;
   padding:11px;
   border:1px solid #e7c9c4;
   border-radius:10px;
 }
-button{
+button {
   background:#713d49;
   color:white;
   font-weight:700;
   cursor:pointer;
 }
-button:disabled{opacity:.5;cursor:not-allowed}
-.wide{width:100%}
-.row{
+button:disabled { opacity:.5; cursor:not-allowed; }
+.wide { width:100%; }
+.row {
   display:flex;
   justify-content:space-between;
   align-items:center;
@@ -57,59 +57,75 @@ button:disabled{opacity:.5;cursor:not-allowed}
   border-bottom:1px solid #f3e4df;
   padding:12px 0;
 }
-.row small{display:block;color:#876b68}
-.actions{
+.row small { display:block; color:#876b68; }
+.actions {
   display:flex;
   gap:6px;
   flex-wrap:wrap;
   align-items:center;
 }
-.danger{background:#a33d4c}
-.muted{color:#876b68;font-size:13px}
-.tabs{display:flex;gap:8px;flex-wrap:wrap}
-.tabs button{background:#f4dfe1;color:#482b2b}
-.tabs button.active{background:#713d49;color:#fff}
-.order{
+.danger { background:#a33d4c; }
+.muted { color:#876b68; font-size:13px; }
+.tabs { display:flex; gap:8px; flex-wrap:wrap; }
+.tabs button { background:#f4dfe1; color:#482b2b; }
+.tabs button.active { background:#713d49; color:#fff; }
+.order {
   border:1px solid #efd8d4;
   border-radius:13px;
   padding:14px;
   margin:12px 0;
 }
-.orderhead{
+.orderhead {
   display:flex;
   justify-content:space-between;
   gap:10px;
   flex-wrap:wrap;
 }
-.pill{
+.pill {
   display:inline-block;
   background:#fce9ed;
   padding:4px 9px;
   border-radius:99px;
   font-size:12px;
 }
-.qrgrid{
+.qrgrid {
   display:grid;
   grid-template-columns:repeat(auto-fit,minmax(170px,1fr));
   gap:12px;
 }
-.qrCard{
+.qrCard {
   border:1px solid #efd8d4;
   border-radius:12px;
   padding:12px;
   text-align:center;
 }
-.qrCanvas{
+.qrCanvas {
   display:flex;
   justify-content:center;
   margin:10px auto;
 }
-.qrCard button{margin:3px}
-.hidden{display:none!important}
-@media(max-width:600px){
-  .form{grid-template-columns:1fr}
-  .row{align-items:flex-start;flex-direction:column}
-  body{padding:10px}
+.qrCard button { margin:3px; }
+.hidden { display:none !important; }
+
+#newOrderBanner {
+  display:none;
+  background:#a33d4c;
+  color:white;
+  padding:15px;
+  border-radius:12px;
+  margin:12px 0;
+  font-weight:bold;
+}
+#newOrderBanner.show { display:block; }
+#notificationStatus {
+  font-size:12px;
+  color:#876b68;
+  margin-top:6px;
+}
+@media(max-width:600px) {
+  .form { grid-template-columns:1fr; }
+  .row { align-items:flex-start; flex-direction:column; }
+  body { padding:10px; }
 }
 </style>
 
@@ -125,7 +141,6 @@ button:disabled{opacity:.5;cursor:not-allowed}
 <!-- LOGIN -->
 <section id="login" class="box">
   <h2>Admin Login</h2>
-
   <form id="loginForm">
     <div class="form">
       <input id="username" placeholder="Username" autocomplete="username" required>
@@ -133,7 +148,6 @@ button:disabled{opacity:.5;cursor:not-allowed}
     </div>
     <p><button class="wide">Login</button></p>
   </form>
-
   <p id="loginMsg" class="muted"></p>
 </section>
 
@@ -156,21 +170,25 @@ button:disabled{opacity:.5;cursor:not-allowed}
 
   <!-- ORDERS -->
   <div id="ordersTab" class="box">
-
     <div class="row">
       <div>
         <h2>Incoming Orders</h2>
-        <small class="muted">Latest 200 orders · refresh to check new orders</small>
+        <small class="muted">Latest 200 orders · automatic refresh every 10 seconds</small>
       </div>
-      <button id="refreshOrders">Refresh</button>
+
+      <div class="actions">
+        <button id="enableNotifications">🔔 Enable Notifications</button>
+        <button id="refreshOrders">Refresh</button>
+      </div>
     </div>
 
+    <p id="notificationStatus">Notifications not enabled.</p>
+    <div id="newOrderBanner"></div>
     <div id="ordersList">Loading...</div>
   </div>
 
   <!-- MENU ITEMS -->
   <div id="menuTab" class="box hidden">
-
     <h2>Menu Items</h2>
     <p class="muted">Menu changes are published immediately to the customer website.</p>
 
@@ -208,9 +226,7 @@ button:disabled{opacity:.5;cursor:not-allowed}
 
   <!-- SETTINGS -->
   <div id="settingsTab" class="box hidden">
-
     <h2>WhatsApp Notifications</h2>
-
     <p>Enter the restaurant WhatsApp number with country code. Example: 91XXXXXXXXXX.</p>
 
     <form id="settingsForm">
@@ -219,7 +235,6 @@ button:disabled{opacity:.5;cursor:not-allowed}
     </form>
 
     <p id="settingsMsg" class="muted"></p>
-
     <p class="muted">
       When a customer places an order, the order is saved in Admin first,
       then WhatsApp opens with the order details ready to send.
@@ -232,8 +247,8 @@ button:disabled{opacity:.5;cursor:not-allowed}
 <script>
 const $ = id => document.getElementById(id);
 
-async function api(path,opts={}){
-  const r=await fetch('/api/'+path,{
+async function api(path,opts={}) {
+  const r = await fetch('/api/'+path,{
     ...opts,
     credentials:'same-origin',
     headers:{
@@ -243,26 +258,27 @@ async function api(path,opts={}){
   });
 
   let d={};
-  try{d=await r.json()}catch(e){}
+  try { d=await r.json(); } catch(e) {}
 
-  if(!r.ok)throw Error(d.error||'Request failed');
+  if(!r.ok) throw Error(d.error||'Request failed');
   return d;
 }
 
-function show(on){
+function show(on) {
   $('login').hidden=on;
   $('panel').hidden=!on;
 }
 
-async function check(){
-  try{
+// LOGIN CHECK
+async function check() {
+  try {
     await api('me');
     show(true);
     load();
     loadOrders();
     loadSettings();
     makeQrs();
-  }catch(e){
+  } catch(e) {
     show(false);
   }
 }
@@ -270,7 +286,7 @@ async function check(){
 $('loginForm').onsubmit=async e=>{
   e.preventDefault();
 
-  try{
+  try {
     await api('login',{
       method:'POST',
       body:JSON.stringify({
@@ -283,16 +299,16 @@ $('loginForm').onsubmit=async e=>{
     $('loginMsg').textContent='Login successful.';
     await check();
 
-  }catch(err){
+  } catch(err) {
     $('loginMsg').textContent=err.message;
   }
 };
 
 $('logout').onclick=async()=>{
-  try{
+  try {
     await api('logout',{method:'POST'});
     show(false);
-  }catch(e){
+  } catch(e) {
     alert(e.message);
   }
 };
@@ -310,8 +326,146 @@ document.querySelectorAll('[data-tab]').forEach(b=>{
   };
 });
 
-// MENU
-function clearForm(){
+// ESCAPE HTML
+function esc(s) {
+  return String(s??'').replace(/[&<>"']/g,c=>({
+    '&':'&amp;',
+    '<':'&lt;',
+    '>':'&gt;',
+    '"':'&quot;',
+    "'":'&#39;'
+  }[c]));
+}
+
+// =================================
+// NEW ORDER NOTIFICATION SYSTEM
+// =================================
+
+const knownOrderIds = new Set();
+let ordersInitialized = false;
+let soundEnabled = false;
+let audioContext = null;
+
+$('enableNotifications').onclick=async()=>{
+  try {
+    if(!('Notification' in window)) {
+      alert('या Browser मध्ये Notifications उपलब्ध नाहीत.');
+      return;
+    }
+
+    const permission=await Notification.requestPermission();
+
+    if(permission==='granted') {
+      const AudioCtx=window.AudioContext||window.webkitAudioContext;
+
+      if(AudioCtx) {
+        audioContext=new AudioCtx();
+        await audioContext.resume();
+        soundEnabled=true;
+      }
+
+      $('enableNotifications').textContent='🔔 Notifications Enabled';
+      $('notificationStatus').textContent='Notifications enabled. New order alerts are active.';
+      alert('Notifications सुरू झाले!');
+    } else {
+      $('notificationStatus').textContent='Browser Notifications permission denied.';
+      alert('Browser Settings मध्ये Notifications Allow करा.');
+    }
+
+  } catch(e) {
+    alert('Notifications सुरू करता आले नाहीत.');
+  }
+};
+
+function playOrderSound() {
+  if(!soundEnabled||!audioContext) return;
+
+  try {
+    const oscillator=audioContext.createOscillator();
+    const gain=audioContext.createGain();
+
+    oscillator.connect(gain);
+    gain.connect(audioContext.destination);
+
+    oscillator.type='sine';
+    oscillator.frequency.value=880;
+    gain.gain.value=0.2;
+
+    oscillator.start();
+
+    gain.gain.exponentialRampToValueAtTime(
+      0.001,
+      audioContext.currentTime+0.7
+    );
+
+    oscillator.stop(audioContext.currentTime+0.7);
+
+  } catch(e) {
+    console.log('Sound unavailable');
+  }
+}
+
+function checkNewOrders(orders) {
+  if(!ordersInitialized) {
+    orders.forEach(order=>{
+      knownOrderIds.add(String(order.id));
+    });
+
+    ordersInitialized=true;
+    return;
+  }
+
+  const newOrders=orders.filter(order=>
+    !knownOrderIds.has(String(order.id))
+  );
+
+  orders.forEach(order=>{
+    knownOrderIds.add(String(order.id));
+  });
+
+  if(newOrders.length===0) return;
+
+  newOrders.forEach(order=>{
+    playOrderSound();
+
+    const orderType=order.order_type==='dinein'
+      ? 'Table '+order.table_no
+      : 'Parcel';
+
+    $('newOrderBanner').textContent=
+      '🔔 NEW ORDER! '+order.order_number+
+      ' | ₹'+order.total+
+      ' | '+orderType;
+
+    $('newOrderBanner').classList.add('show');
+
+    if('Notification' in window &&
+       Notification.permission==='granted') {
+
+      try {
+        const n=new Notification('🍑 MUNCH & MELT - New Order!',{
+          body:order.order_number+
+            ' | ₹'+order.total+
+            ' | '+orderType,
+          tag:'order-'+order.id
+        });
+
+        n.onclick=()=>{
+          window.focus();
+          n.close();
+        };
+      } catch(e) {
+        console.log('Notification unavailable');
+      }
+    }
+  });
+}
+
+// =================================
+// MENU ITEMS
+// =================================
+
+function clearForm() {
   ['itemId','name','category','price','size','photo'].forEach(x=>{
     $(x).value='';
   });
@@ -336,7 +490,7 @@ $('itemForm').onsubmit=async e=>{
     photo:$('photo').value
   };
 
-  try{
+  try {
     await api('items'+(id?'/'+id:''),{
       method:id?'PUT':'POST',
       body:JSON.stringify(body)
@@ -346,13 +500,13 @@ $('itemForm').onsubmit=async e=>{
     clearForm();
     load();
 
-  }catch(err){
+  } catch(err) {
     $('msg').textContent=err.message;
   }
 };
 
-async function load(){
-  try{
+async function load() {
+  try {
     const d=await api('items');
 
     $('list').innerHTML=d.items.map(x=>`
@@ -377,23 +531,23 @@ async function load(){
 
     $('list').querySelectorAll('[data-del]').forEach(b=>{
       b.onclick=async()=>{
-        if(!confirm('Delete this menu item?'))return;
+        if(!confirm('Delete this menu item?')) return;
 
-        try{
+        try {
           await api('items/'+b.dataset.del,{method:'DELETE'});
           load();
-        }catch(e){
+        } catch(e) {
           alert(e.message);
         }
       };
     });
 
-  }catch(e){
+  } catch(e) {
     $('msg').textContent=e.message;
   }
 }
 
-function edit(x){
+function edit(x) {
   $('itemId').value=x.id;
   $('name').value=x.name;
   $('category').value=x.category;
@@ -406,17 +560,10 @@ function edit(x){
   scrollTo({top:0,behavior:'smooth'});
 }
 
-function esc(s){
-  return String(s??'').replace(/[&<>"']/g,c=>({
-    '&':'&amp;',
-    '<':'&lt;',
-    '>':'&gt;',
-    '"':'&quot;',
-    "'":'&#39;'
-  }[c]));
-}
-
+// =================================
 // ORDERS
+// =================================
+
 const statusList=[
   'Pending',
   'Accepted',
@@ -426,9 +573,21 @@ const statusList=[
   'Cancelled'
 ];
 
-async function loadOrders(){
-  try{
+let ordersLoading=false;
+
+async function loadOrders() {
+  if(ordersLoading) return;
+
+  ordersLoading=true;
+
+  try {
     const d=await api('orders');
+
+    if(!Array.isArray(d.orders)) {
+      throw Error('Invalid orders response.');
+    }
+
+    checkNewOrders(d.orders);
 
     $('ordersList').innerHTML=d.orders.map(o=>`
       <article class="order">
@@ -503,15 +662,15 @@ async function loadOrders(){
           const status=$('ordersList')
             .querySelector(`[data-status="${id}"]`).value;
 
-          try{
+          try {
             await api('orders/'+id,{
               method:'PATCH',
               body:JSON.stringify({status})
             });
 
-            loadOrders();
+            await loadOrders();
 
-          }catch(e){
+          } catch(e) {
             alert(e.message);
           }
         };
@@ -524,40 +683,44 @@ async function loadOrders(){
         b.onclick=async()=>{
           const id=b.dataset.deleteOrder;
 
-          if(!confirm('हा Order कायमचा Delete करायचा आहे का?')){
+          if(!confirm('हा Order कायमचा Delete करायचा आहे का?')) {
             return;
           }
 
           b.disabled=true;
 
-          try{
+          try {
             await api('orders/'+id,{
               method:'DELETE'
             });
 
-            alert('Order Delete झाला!');
-            loadOrders();
+            await loadOrders();
 
-          }catch(e){
+          } catch(e) {
             b.disabled=false;
             alert(e.message);
           }
         };
       });
 
-  }catch(e){
+  } catch(e) {
     $('ordersList').textContent=e.message;
+  } finally {
+    ordersLoading=false;
   }
 }
 
 $('refreshOrders').onclick=loadOrders;
 
-// SETTINGS
-async function loadSettings(){
-  try{
+// =================================
+// WHATSAPP SETTINGS
+// =================================
+
+async function loadSettings() {
+  try {
     const d=await api('settings');
     $('waNumber').value=d.whatsappNumber||'';
-  }catch(e){
+  } catch(e) {
     $('settingsMsg').textContent=e.message;
   }
 }
@@ -565,7 +728,7 @@ async function loadSettings(){
 $('settingsForm').onsubmit=async e=>{
   e.preventDefault();
 
-  try{
+  try {
     const d=await api('settings',{
       method:'POST',
       body:JSON.stringify({
@@ -576,13 +739,16 @@ $('settingsForm').onsubmit=async e=>{
     $('settingsMsg').textContent=
       'WhatsApp number saved: '+d.whatsappNumber;
 
-  }catch(err){
+  } catch(err) {
     $('settingsMsg').textContent=err.message;
   }
 };
 
+// =================================
 // QR CODES
-function makeQrs(){
+// =================================
+
+function makeQrs() {
   const base=location.origin;
 
   const cards=[...Array(4)].map((_,i)=>({
@@ -611,14 +777,14 @@ function makeQrs(){
       const el=$('qr'+i);
       el.innerHTML='';
 
-      if(window.QRCode){
+      if(window.QRCode) {
         new QRCode(el,{
           text:c.url,
           width:170,
           height:170,
           correctLevel:QRCode.CorrectLevel.H
         });
-      }else{
+      } else {
         el.textContent='QR library could not load.';
       }
     });
@@ -634,7 +800,7 @@ function makeQrs(){
           ?canvas.toDataURL('image/png')
           :img?.src;
 
-        if(!src){
+        if(!src) {
           alert('QR code is not ready.');
           return;
         }
@@ -647,14 +813,26 @@ function makeQrs(){
     });
   };
 
-  if(window.QRCode){
+  if(window.QRCode) {
     draw();
-  }else{
+  } else {
     window.addEventListener('load',draw,{once:true});
   }
 }
 
+// =================================
+// AUTOMATIC ORDER REFRESH
+// =================================
+
+setInterval(()=>{
+  if(!$('panel').hidden && !document.hidden) {
+    loadOrders();
+  }
+},10000);
+
+// INITIALIZE
 check();
+
 </script>
 </body>
 </html>
