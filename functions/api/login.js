@@ -10,7 +10,7 @@ export async function onRequestPost({ request, env }) {
   try {
     d = await request.json();
   } catch {
-    return json({ error: 'Invalid request' }, 400);
+    return json({ error: 'Invalid request.' }, 400);
   }
 
   if (
@@ -20,14 +20,14 @@ export async function onRequestPost({ request, env }) {
     return json({ error: 'Incorrect username or password.' }, 401);
   }
 
-  const exp = 'never';
+  const exp = String(Date.now() + 10 * 365 * 24 * 60 * 60 * 1000);
   const sig = await signedToken(env.SESSION_SECRET, exp);
 
   return new Response(JSON.stringify({ ok: true }), {
     headers: {
       'Content-Type': 'application/json',
       'Cache-Control': 'no-store',
-      'Set-Cookie': `mm_admin=${exp}.${sig}; HttpOnly; Secure; SameSite=Strict; Path=/`
+      'Set-Cookie': `mm_admin=${exp}.${sig}; HttpOnly; Secure; SameSite=Lax; Path=/; Max-Age=315360000`
     }
   });
 }
