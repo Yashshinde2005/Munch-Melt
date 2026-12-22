@@ -1,1 +1,10 @@
-import {json} from './_auth.js';export async function onRequestPost(){return new Response(JSON.stringify({ok:true}),{headers:{'Content-Type':'application/json','Set-Cookie':'mm_admin=; HttpOnly; Secure; SameSite=Strict; Path=/; Max-Age=0'}})}
+
+export async function onRequestPost() {
+  return new Response(JSON.stringify({ ok: true }), {
+    headers: {
+      'Content-Type': 'application/json',
+      'Cache-Control': 'no-store',
+      'Set-Cookie': 'mm_admin=; HttpOnly; Secure; SameSite=Lax; Path=/; Max-Age=0'
+    }
+  });
+}
