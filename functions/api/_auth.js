@@ -21,16 +21,21 @@ export async function signedToken(secret, value) {
 }
 
 export async function isAdmin(request, env) {
-  const c = request.headers.get('Cookie') || '';
-  const m = c.match(/(?:^|; )mm_admin=([^;]+)/);
+  const cookie = request.headers.get('Cookie') || '';
+  const match = cookie.match(/(?:^|; )mm_admin=([^;]+)/);
 
-  if (!m || !env.SESSION_SECRET) return false;
+  if (!match || !env.SESSION_SECRET) return false;
 
   try {
-    const [v, s] = decodeURIComponent(m[1]).split('.');
-    if (v !== 'never' || !s) return false;
+    const [value, signature] = decodeURIComponent(match[1]).split('.');
 
-    return await signedToken(env.SESSION_SECRET, v) === s;
+    if (!value || !signature || Number(value) < Date.now()) {
+      return false;
+    }
+
+    const expected = await signedToken(env.SESSION_SECRET, value);
+
+    return expected === signature;
   } catch {
     return false;
   }
